@@ -1551,6 +1551,86 @@ body.simple-mode .verse-band {
     line-height: 1.6;
 }
 
+/* ─── Hire page ─── */
+
+.hire-plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.hire-plan {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    background: #3f2a18;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+}
+
+.hire-plan--part-time {
+    border-top-color: var(--green);
+}
+
+.hire-plan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+}
+
+.hire-plan h3 {
+    color: var(--heading);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.hire-price {
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    line-height: 1;
+}
+
+.hire-price span {
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hire-inr {
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.hire-hours {
+    color: #d4b598;
+    font-size: 15.5px;
+    line-height: 1.6;
+}
+
+.hire-plan .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
 /* ─── Responsive ─── */
 
 @media (max-width: 1100px) {
@@ -1664,6 +1744,10 @@ body.simple-mode .verse-band {
     .cta-row .btn {
         flex: 1 1 auto;
         justify-content: center;
+    }
+
+    .hire-plans {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .simple-card {
