@@ -51,7 +51,7 @@
                     <button type="button" data-text-size="reset" aria-label="Reset text size">A</button>
                     <button type="button" data-text-size="up" aria-label="Increase text size">A+</button>
                 </span>
-                <button class="simple-toggle" type="button" data-view-target="simple">Simple view</button>
+                <a class="simple-toggle" href="card.html">Card view</a>
             </div>
 
             <div class="masthead">
@@ -114,7 +114,7 @@
             </div>
         </header>
 
-        <main class="portal-grid view-panel active" id="portal-view">
+        <main class="portal-grid view-panel active" id="portal-view" tabindex="-1">
             <aside class="left-rail reveal" id="profile">
                 <section class="box">
                     <h2>Quick Links</h2>
@@ -169,23 +169,24 @@
                     </ul>
                 </section>
 
-                <section class="section reveal" id="testimonials">
-                    <p class="kicker">Testimonials / प्रशंसापत्र</p>
-                    <div class="testimonial-grid">
-                        <blockquote class="testimonial-card">
-                            <p>“Relentless curiosity — he treats engineering as a tool for exploration, and he is thoughtfully self-directed.”</p>
-                            <footer>
-                                <span class="testimonial-author">ChatGPT</span>
-                                <span class="testimonial-org">OpenAI</span>
-                            </footer>
-                        </blockquote>
-                        <blockquote class="testimonial-card">
-                            <p>“He treats software as a thinking tool, not just a production tool — the kind of engineer worth trusting with problems that aren't fully defined yet.”</p>
-                            <footer>
-                                <span class="testimonial-author">Claude</span>
-                                <span class="testimonial-org">Anthropic</span>
-                            </footer>
-                        </blockquote>
+                <section class="section reveal" id="principles">
+                    <p class="kicker">How I work / सिद्धांत</p>
+                    <div class="principle-grid">
+                        <article class="principle">
+                            <span class="principle-num" aria-hidden="true">01</span>
+                            <h3>Delete risk early</h3>
+                            <p>Find the failure mode before it finds production — then design the boring safeguard that keeps it from coming back.</p>
+                        </article>
+                        <article class="principle">
+                            <span class="principle-num" aria-hidden="true">02</span>
+                            <h3>Write for the next reader</h3>
+                            <p>Code and docs should explain themselves six months later, at 2 a.m., to someone tired — often me.</p>
+                        </article>
+                        <article class="principle">
+                            <span class="principle-num" aria-hidden="true">03</span>
+                            <h3>Ship, then harden</h3>
+                            <p>Get the real thing in front of real use, then make it durable with the evidence you gain.</p>
+                        </article>
                     </div>
                 </section>
 
@@ -289,12 +290,6 @@
             </section>
 
             <aside class="right-rail reveal">
-                <section class="box cat-box">
-                    <h2>Desk Cat</h2>
-                    <div class="oneko-stage" data-oneko aria-hidden="true"></div>
-                    <p class="cat-hint">Wiggle your cursor inside the box and she'll come running.</p>
-                </section>
-
                 <section class="box">
                     <h2>Tech Stack</h2>
                     <div class="tag-cloud">
@@ -361,24 +356,6 @@
             </div>
         </section>
 
-        <section class="simple-view view-panel" id="simple-view" aria-label="Simple website view">
-            <div class="simple-card">
-                <button class="back-to-portal" type="button" data-view-target="portal">← Back to portal</button>
-                <p class="simple-kicker">Vivek Khatri</p>
-                <h2>Product engineer who ships features end-to-end.</h2>
-                <p>APIs, data pipelines, automation, and production debugging.</p>
-                <div class="simple-links">
-                    <a class="btn btn-primary" href="mailto:vvk3785@gmail.com">Contact me</a>
-                    <a href="https://pypi.org/project/codex-stats/" target="_blank" rel="noopener">codex-stats</a>
-                    <a href="https://tech.peculiarvivek.com/don-t-you-worry-about-integrations" target="_blank" rel="noopener">Integration checklist</a>
-                    <a href="https://tech.peculiarvivek.com/do-you-understand-your-code" target="_blank" rel="noopener">Do you understand your code?</a>
-                    <a href="https://github.com/vivek378521" target="_blank" rel="noopener">GitHub</a>
-                    <a href="https://linkedin.com/in/vivekkhatri007" target="_blank" rel="noopener">LinkedIn</a>
-                    <a href="mailto:vvk3785@gmail.com">Email</a>
-                </div>
-            </div>
-        </section>
-
         <footer class="footer" id="contact">
             <div>
                 <strong>Contact Desk</strong><br>
@@ -387,6 +364,7 @@
             </div>
             <nav>
                 <a href="hire.html">Hire Me</a>
+                <a href="card.html">Card View</a>
                 <a href="https://github.com/vivek378521" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://linkedin.com/in/vivekkhatri007" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="mailto:vvk3785@gmail.com">Email</a>
@@ -406,8 +384,8 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
-    <script src="oneko.js" data-cat="oneko.gif"></script>
+    <script src="script.js?v=2"></script>
+    <script src="oneko.js?v=2" data-cat="oneko.gif"></script>
     <!-- Cal floating-popup embed code begins -->
     <script type="text/javascript">
       (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");

@@ -3,9 +3,12 @@
 // Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        // Let the skip link use native behavior so it moves focus too.
+        if (href.length < 2 || this.classList.contains('skip-link')) return;
+        const target = document.querySelector(href);
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({ behavior: 'smooth' });
         }
     });
@@ -26,36 +29,6 @@ if ('IntersectionObserver' in window) {
     revealItems.forEach(item => revealObserver.observe(item));
 } else {
     revealItems.forEach(item => item.classList.add('visible'));
-}
-
-// View switcher: loud portal by default, plain version on demand.
-const viewToggleButtons = document.querySelectorAll('[data-view-target]');
-const portalView = document.querySelector('#portal-view');
-const simpleView = document.querySelector('#simple-view');
-
-function setView(viewName) {
-    if (!portalView || !simpleView) return;
-
-    const nextIsSimple = viewName === 'simple';
-
-    simpleView.classList.toggle('active', nextIsSimple);
-    portalView.classList.toggle('active', !nextIsSimple);
-    document.body.classList.toggle('simple-mode', nextIsSimple);
-
-    if (window.location.hash !== '#' + viewName) {
-        history.replaceState(null, '', '#' + viewName);
-    }
-}
-
-viewToggleButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        setView(button.dataset.viewTarget);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-});
-
-if (portalView && simpleView) {
-    setView(window.location.hash === '#simple' ? 'simple' : 'portal');
 }
 
 // Live "As on" stamp, gazette style
