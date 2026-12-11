@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vivek378521.github.io/sitemap.xml

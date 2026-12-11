@@ -1,0 +1,15 @@
+# Vivek Khatri
+
+> Vivek Khatri is a product engineer who builds features end to end, with a focus on backend systems, data pipelines, automation and production reliability.
+
+## Key pages
+
+- [Home](https://vivek378521.github.io/): Profile, experience and selected work.
+- [Hire Me](https://vivek378521.github.io/hire.html): Engagement options, rates and booking.
+- [Writing](https://vivek378521.github.io/#writing): Selected essays and a link to the full archive.
+- [Writing RSS](https://vivek378521.github.io/rss.xml): Feed for selected essays and engineering notes.
+- [codex-stats](https://vivek378521.github.io/projects/codex-stats.html): Local Codex usage dashboard with breakdowns, cost estimates, exports and shareable cards.
+- [G-Exporter](https://vivek378521.github.io/projects/g-exporter.html): A utility for exporting a single Google Sheet.
+- [Imagify](https://vivek378521.github.io/projects/imagify.html): A tool for making images with text on them.
+- [Huff-Puff](https://vivek378521.github.io/projects/huff-puff.html): A Python utility package for compression and processing tasks.
+- [Humans of Tpot](https://vivek378521.github.io/projects/humans-of-tpot.html): A community storytelling app with authentication, persistent storage and user-facing workflows.
