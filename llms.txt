@@ -4,12 +4,12 @@
 
 ## Key pages
 
-- [Home](https://vivek378521.github.io/): Profile, experience and selected work.
-- [Hire Me](https://vivek378521.github.io/hire.html): Engagement options, rates and booking.
-- [Writing](https://vivek378521.github.io/#writing): Selected essays and a link to the full archive.
-- [Writing RSS](https://vivek378521.github.io/rss.xml): Feed for selected essays and engineering notes.
-- [codex-stats](https://vivek378521.github.io/projects/codex-stats.html): Local Codex usage dashboard with breakdowns, cost estimates, exports and shareable cards.
-- [G-Exporter](https://vivek378521.github.io/projects/g-exporter.html): A utility for exporting a single Google Sheet.
-- [Imagify](https://vivek378521.github.io/projects/imagify.html): A tool for making images with text on them.
-- [Huff-Puff](https://vivek378521.github.io/projects/huff-puff.html): A Python utility package for compression and processing tasks.
-- [Humans of Tpot](https://vivek378521.github.io/projects/humans-of-tpot.html): A community storytelling app with authentication, persistent storage and user-facing workflows.
+- [Home](https://peculiarvivek.com/): Profile, experience and selected work.
+- [Hire Me](https://peculiarvivek.com/hire.html): Engagement options, rates and booking.
+- [Writing](https://peculiarvivek.com/#writing): Selected essays and a link to the full archive.
+- [Writing RSS](https://peculiarvivek.com/rss.xml): Feed for selected essays and engineering notes.
+- [codex-stats](https://peculiarvivek.com/projects/codex-stats.html): Local Codex usage dashboard with breakdowns, cost estimates, exports and shareable cards.
+- [G-Exporter](https://peculiarvivek.com/projects/g-exporter.html): A utility for exporting a single Google Sheet.
+- [Imagify](https://peculiarvivek.com/projects/imagify.html): A tool for making images with text on them.
+- [Huff-Puff](https://peculiarvivek.com/projects/huff-puff.html): A Python utility package for compression and processing tasks.
+- [Humans of Tpot](https://peculiarvivek.com/projects/humans-of-tpot.html): A community storytelling app with authentication, persistent storage and user-facing workflows.
