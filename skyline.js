@@ -131,8 +131,9 @@
             }
         }
         for (const [x,y] of [[-133,57],[-113,77],[61,64],[127,46]]) {
-            rect(x+6,y-18,1,19,'#362756');
-            rect(x+6,y-18,1,2,'#ff8684');
+            const antenna=x===61 ? 11 : 18;
+            rect(x+6,y-antenna,1,antenna+1,'#362756');
+            rect(x+6,y-antenna,1,2,'#ff8684');
             rect(x+3,y-5,8,6,'#453066');
             rect(x,y,15,127-y,'#3a2b5c');
             rect(x+10,y,5,125-y,'#261f48');
@@ -170,6 +171,62 @@
                 const u=x-round(4*j/h), d=rand(2)?1:-1;
                 poly(['#15132e','#271d43','#51305a'][rand(3)],u,j,u+d*4,j-1,u+d*6,j+5,u+d*2,j+4);
             }
+        }
+    }
+
+    function discoBall({rect,oval,glow,star,gradient},t,showFloor) {
+        const x=63, y=32;
+        const angle=(t%4)*PI/2; // One rotation per eight beats.
+        rect(x-1,0,2,y-13,ink);
+        rect(x,0,1,y-13,'#967db1');
+        glow(x,y,31,'#aba1ff80');
+        rect(x-3,y-16,7,4,ink);
+        rect(x-2,y-15,5,2,'#8679b7');
+        rect(x-1,y-15,1,2,'#ffe3be');
+        oval(x,y,14,14,ink);
+        oval(x,y,13,13,gradient(y-13,26,'#b5a4da','#62549a','#392d65'));
+
+        // Project the mirror edges around each latitude so the tiles narrow
+        // toward the silhouette and the highlights travel across the glass.
+        const silver=['#655898','#8078c0','#a9a5ea','#a4dfff','#defaff','#fffdf3'];
+        const rose=['#805189','#c47aba','#f59fbc','#ffcfbf','#ffecca','#fffdf3'];
+        const step=PI/8;
+        for (let row=-3;row<=3;row++) {
+            const v=row*4, span=round(Math.sqrt(169-v*v));
+            const h=abs(row)===3?2:3;
+            for (let i=0;i<16;i++) {
+                const a=(angle+i*step+PI)%(2*PI)-PI;
+                if (abs(a)>=PI/2+step/2) continue;
+                const l=round(span*sin(max(-PI/2,a-step/2)));
+                const r=round(span*sin(min(PI/2,a+step/2)));
+                if (r-l<2) continue;
+                const light=2.3+1.5*cos(a+.6)-row*.55+sin(i*7+row*5)*1.4;
+                const palette=sin(i*3+row*2)>.5 ? rose : silver;
+                rect(x+l+1,y+v-1,r-l-1,h,palette[max(0,min(5,floor(light)))]);
+            }
+        }
+        for (const d of [-1,1]) {
+            const u=x+d*10, v=y+d*7;
+            const shine=(1+d*cos(2*angle))/2;
+            glow(u,v,10,'#fff4dca0');
+            star(u,v,'#fffbe3');
+            if (shine>.5) {
+                const r=round(4*shine);
+                rect(u-r,v,r*2+1,1,'#fffbe3');
+                rect(u,v-r-1,1,r*2+3,'#ffffff');
+            }
+        }
+        if (!showFloor) return;
+        // Reflections trace shallow ellipses on the floor behind the dancers.
+        const colors=['#9beaff','#ffd6a8','#ffa5d8','#c2b0ff'];
+        const count=min(32,round(width/22));
+        for (let i=0;i<count;i++) {
+            const a=angle+i*2.4;
+            const u=left+(i+.5)*width/count+(24+i%3*9)*cos(a);
+            const v=210+(14+i%5*5)*sin(a);
+            const color=colors[i%4];
+            glow(u,v,7,color+'40');
+            oval(u,v,2+i%3,1,color+'99');
         }
     }
 
@@ -356,32 +413,113 @@
         rect(36,111,9,2,'#493452');
     }
 
-    // Keep the palette, jump height and arm movement together for each dancer.
-    function animal(name,fur,shade,cream,liftOff,wave) {
-        return {name,fur,shade,cream,liftOff,wave};
+    // Each routine gets one turn of phase per two beats. Hand and foot positions
+    // are [reach outwards, lift] in pixels, mirrored by side (-1 left, 1 right).
+    function animal(name,fur,shade,cream,dance,pose) {
+        return {name,fur,shade,cream,dance,pose};
     }
     const cast = [
-        animal('Cat',      '#ffb274','#d46a4d','#fff1d6',2,(p,d)=>d*sin(p)),
-        animal('Frog',     '#91de90','#43a993','#e2ffb5',9,p=>2*abs(cos(p))-1),
-        animal('Bunny',    '#ffede0','#df9ca9','#fff9e3',6,(p,d)=>-d*sin(p)),
-        animal('Penguin',  '#494866','#26243e','#fff3d5',1,p=>sin(p*2)),
-        animal('Fox',      '#fd7751','#ae4053','#ffedcb',4,(p,d)=>-d*cos(p)),
-        animal('Panda',    '#fff6e2','#39324b','#fff6e2',2,p=>.45+.55*sin(p*2)),
-        animal('Bear',     '#b97658','#84425a','#ffcc88',1,p=>.75*cos(p)),
-        animal('Koala',    '#b9b3de','#766798','#ffdae1',3,(p,d)=>d*sin(p*2)),
-        animal('Duck',     '#ffdb78','#ef9255','#fff1b2',2,p=>sin(p*3)),
-        animal('Elephant', '#91b6de','#516ba6','#c8e4fa',1,(p,d)=>.6*sin(p+d)),
-        animal('Crab',     '#ff735d','#c63652','#ffca86',3,(p,d)=>.5+.5*d*cos(2*p)),
-        animal('Lion',     '#ffc45f','#b54833','#fff1b5',5,(p,d)=>.3+.7*d*sin(p)),
-        animal('Axolotl',  '#ffb7d4','#ea538e','#fff3ec',4,(p,d)=>cos(p*2+d)),
-        animal('Owl',      '#b17dd4','#693f88','#ffeabc',6,p=>cos(3*p)),
-        animal('Puppy',    '#ffe4b5','#a05b46','#fffae8',5,(p,d)=>.5*sin(2*p)+.5*d*sin(p)),
-        animal('Octopus',  '#c290f7','#8445b4','#ffb4dc',4,(p,d)=>cos(p+d)),
-        animal('Deer',     '#d38a57','#773a3c','#ffe7be',7,(p,d)=>d*sin(p+.6)),
-        animal('Raccoon',  '#a6b5c8','#3b3952','#ffefd7',2,(p,d)=>.25+.75*d*sin(p*3))
+        animal('Cat','#ffb274','#d46a4d','#fff1d6','Disco point',p=>{
+            const point=cos(p), step=abs(point);
+            return {
+                lean:-2*point, look:-point, dip:3*(1-step),
+                hand:d=>[11+8*max(0,d*point),-5+19*max(0,d*point)],
+                foot:d=>[5+5*max(0,d*point),3*max(0,d*sin(p))]
+            };
+        }),
+        animal('Frog','#91de90','#43a993','#e2ffb5','Star jump',p=>{
+            const star=max(0,sin(p));
+            return {
+                hop:12*star, dip:4*max(0,-sin(p)),
+                hand:()=>[10+5*star,-6+18*star], foot:()=>[3+9*star,4*star]
+            };
+        }),
+        animal('Bunny','#ffede0','#df9ca9','#fff9e3','Hop and spin',p=>{
+            // Turn once on the first high hop of each four-beat bar.
+            const hop=abs(sin(p)), beat=p%(4*PI);
+            const turn=beat<PI ? 2*beat : 0;
+            const reach=abs(cos(turn));
+            return {
+                turn, slide:4*cos(p), hop:hop*(7+3*sin(p)), nod:2*(1-hop),
+                hand:()=>[(10+4*hop)*reach,-4+9*hop], foot:()=>[4*reach,3*hop]
+            };
+        }),
+        animal('Penguin','#494866','#26243e','#fff3d5','Shuffle',p=>({
+            slide:6*sin(p), lean:2*cos(p), look:-3*sin(p),
+            hand:d=>[12,6*d*cos(p)-2], foot:d=>[6-3*d*sin(p),3*max(0,d*cos(p))]
+        })),
+        animal('Fox','#fd7751','#ae4053','#ffedcb','Can-can',p=>{
+            const kick=sin(p)**3;
+            return {
+                lean:-3*kick, hop:2*abs(cos(p)),
+                hand:d=>[14,2-7*d*kick], foot:d=>[5+10*max(0,d*kick),11*max(0,d*kick)]
+            };
+        }),
+        animal('Panda','#fff6e2','#39324b','#fff6e2','Clap',p=>{
+            const clap=abs(cos(p))**4;
+            return {
+                lean:3*sin(p), dip:3*clap, front:true,
+                hand:()=>[13-11*clap,2-5*clap], foot:d=>[5,3*max(0,-d*sin(p))]
+            };
+        }),
+        animal('Bear','#b97658','#84425a','#ffcc88','Robot',p=>{
+            const lock=x=>max(-1,min(1,4*x));
+            const turn=lock(sin(p)), arms=lock(cos(p));
+            return {
+                lean:3*turn, look:3*arms, nod:2*lock(sin(2*p)),
+                elbow:()=>[13,0], hand:d=>[13,9*d*arms], foot:d=>[6,4*max(0,-d*turn)]
+            };
+        }),
+        animal('Koala','#b9b3de','#766798','#ffdae1','Side sway',p=>({
+            lean:4*sin(p/2), look:3*sin(p/2-.6), dip:2*abs(cos(p/2)),
+            hand:d=>[13+3*d*sin(p/2),5+6*d*sin(p/2)], foot:()=>[6,0]
+        })),
+        animal('Duck','#ffdb78','#ef9255','#fff1b2','Tap',p=>({
+            lean:2*cos(p), nod:2*cos(4*p),
+            hand:()=>[12,-3+3*sin(2*p)], foot:d=>[6+4*max(0,-d*cos(p)),6*max(0,d*sin(2*p))]
+        })),
+        animal('Elephant','#91b6de','#516ba6','#c8e4fa','Stomp',p=>({
+            lean:4*sin(p), dip:3*cos(p)**6,
+            hand:d=>[11,6*d*sin(p)-3], foot:d=>[6,8*max(0,-d*sin(p))]
+        })),
+        animal('Crab','#ff735d','#c63652','#ffca86','Side step',p=>({
+            slide:5*sin(p/2), lean:sin(2*p), nod:2*cos(2*p),
+            hand:d=>[14,5+6*d*cos(2*p)]
+        })),
+        animal('Lion','#ffc45f','#b54833','#fff1b5','Fist pump',p=>({
+            hop:4*abs(sin(p)), lean:2*cos(p), look:-2*sin(p),
+            elbow:d=>[14,4*d*sin(p)], hand:d=>[18,3+10*d*sin(p)],
+            foot:d=>[6+2*d*cos(p),3*max(0,d*sin(p))]
+        })),
+        animal('Axolotl','#ffb7d4','#ea538e','#fff3ec','Body wave',p=>({
+            lean:4*sin(p), look:4*cos(p), dip:2+2*cos(p), nod:2*sin(p),
+            hand:d=>[14,7*sin(p+d*1.5)], foot:()=>[6,0]
+        })),
+        animal('Owl','#b17dd4','#693f88','#ffeabc','Wing flap',p=>({
+            hop:8*max(0,sin(p)), look:3*cos(p/2),
+            hand:()=>[14,9*cos(2*p)], foot:()=>[4,4*max(0,sin(p))]
+        })),
+        animal('Puppy','#ffe4b5','#a05b46','#fffae8','Running man',p=>({
+            hop:3*abs(sin(p)), lean:2*cos(p),
+            hand:d=>[12,8*d*sin(p)], foot:d=>[5+4*d*cos(p),7*max(0,-d*sin(p))]
+        })),
+        animal('Octopus','#c290f7','#8445b4','#ffb4dc','Ripple',p=>({
+            hop:3+3*sin(p), lean:3*cos(p), look:2*sin(p)
+        })),
+        animal('Deer','#d38a57','#773a3c','#ffe7be','Ballet leap',p=>{
+            const leap=max(0,sin(p)), side=sin(p/2);
+            return {
+                slide:-4*cos(p), hop:10*leap, dip:3*max(0,-sin(p)),
+                hand:d=>[14,3+9*d*side], foot:d=>[3+10*leap,leap*(4+3*d*side)]
+            };
+        }),
+        animal('Raccoon','#a6b5c8','#3b3952','#ffefd7','Twist',p=>({
+            lean:4*sin(2*p), look:-4*sin(2*p), dip:3*sin(p)**2,
+            hand:d=>[12-3*d*sin(2*p),-3+4*d*cos(2*p)], foot:d=>[5+3*d*sin(2*p),0]
+        }))
     ];
 
-    function face({rect,line,oval,poly},type,blink,phase=0) {
+    function face({rect,line,oval,poly},type,blink,phase=0,turn=0) {
         const {name,fur,shade,cream}=cast[type];
         const frog=name==='Frog', bird=name==='Penguin', panda=name==='Panda';
         const fox=name==='Fox', cat=name==='Cat', duck=name==='Duck';
@@ -435,9 +573,10 @@
                 poly(fur,d*9,1,d*9,-9,d*2,-4,d*3,1);
                 poly(fox?ink:owl||raccoon?shade:'#e47570',d*8,-2,d*8,-7,d*4,-3);
             } else if (name==='Bunny') {
-                oval(d*5,-10,3,8,ink);
-                oval(d*5,-10,2,7,fur);
-                rect(d*5-1,-15,2,10,'#ff9eaa');
+                const x=round(d*5*cos(turn)-2*sin(turn));
+                oval(x,-10,3,8,ink);
+                oval(x,-10,2,7,fur);
+                if (cos(turn)>0) rect(x-1,-15,2,10,'#ff9eaa');
             } else if (name==='Koala' || panda || name==='Bear') {
                 const r = name==='Koala'?5:4;
                 oval(d*9,-5,r,r,ink);
@@ -448,6 +587,25 @@
         oval(0,1,11,8,ink);
         oval(0,1,10,7,shade);
         oval(0,0,10,6,fur);
+        if (turn) {
+            // Project the features around the head and hide them on the far side.
+            const side=sin(turn), front=cos(turn);
+            if (front<-.45) return;
+            const nose=round(9*side);
+            if (front>0) {
+                oval(nose,5,round(2+4*front),2,cream);
+                rect(nose-1,3,3,2,ink);
+                line(ink,nose-2,5,nose-1,6,nose,5,nose+1,6,nose+2,5);
+            }
+            for (const d of [-1,1]) {
+                if (front<d*side*.55) continue;
+                const x=round(8*side+d*5*front);
+                rect(x-1,0,3,blink?1:3,ink);
+                if (!blink) rect(x-1,0,1,1,'#fff');
+                rect(x+d*2-1,3,3,1,'#f48683');
+            }
+            return;
+        }
         if (fox || bird || raccoon || name==='Deer') {
             oval(-4,3,5,4,cream);
             oval(4,3,5,4,cream);
@@ -513,13 +671,12 @@
         }
     }
 
-    function seaDance({oval,rect,line},animal,phase,lean,jump) {
-        const {name,fur,shade,cream,wave} = animal;
+    function seaDance({oval,rect,line},{name,fur,shade,cream},pose,phase,lean,jump) {
         if (name==='Octopus') {
             // Eight arms ripple outwards from the mantle.
             for (let arm=0;arm<8;arm++) {
                 const d=arm-3.5;
-                const curl=wave(phase*2,d);
+                const curl=cos(phase*2+d);
                 for (const r of [2,1]) {
                     for (let i=0;i<=10;i++) {
                         const x=lean+round(d*(1.55+i*.26)+sin(i*.55+phase)*1.5);
@@ -534,14 +691,15 @@
             for (let i=0;i<4;i++) {
                 const lift=round(1.5*sin(phase*2+i+d));
                 const knee=lean+d*(5+i*3);
-                const foot=knee+d*(i-2);
+                const foot=knee+d*(i-2)+round(2*cos(phase*2+i+d));
                 const path=[lean+d*(3+i),-12,knee,-6-i,foot,-2-i+lift];
                 line(ink,...path.map((v,j)=>j%2?v:v-d));
                 line(ink,...path.map((v,j)=>j%2?v:v+d));
                 line(fur,...path);
                 rect(foot-1,-2-i+lift,3,1,shade);
             }
-            const x=lean+d*14, y=-17-round(wave(phase,d)*8+jump*4);
+            const [reach,lift]=pose.hand(d);
+            const x=lean+d*reach, y=-17-round(lift*(1-jump)+10*jump);
             for (const r of [3,2]) {
                 for (let j=0;j<=7;j++) {
                     oval(lean+d*(7+j),-13+round((y+13)*j/7),r,r,r===3?ink:fur);
@@ -553,69 +711,96 @@
         }
     }
 
-    function landDance({rect,oval,line},{name,fur,shade,cream,wave:move},phase,lean,jump,type) {
-        const swing=sin(phase);
+    function landDance({rect,oval,line},type,pose,phase,lean,dip,jump) {
+        const {name,fur,shade,cream}=cast[type];
         if (name==='Cat' || name==='Fox' || name==='Raccoon' || name==='Puppy') {
             for (const r of [3,2]) {
                 for (let i=0;i<=11;i++) {
-                    const u=6+round(i*.8+2*sin(i*.38+phase)), v=-7-round(i*i*.1);
+                    const u=lean+6+round(i*.8+2*sin(i*.38+phase)), v=dip-7-round(i*i*.1);
                     const stripe = name==='Raccoon' ? (i%6<3?fur:shade) : (i>8?cream:i%5<2?shade:fur);
                     oval(u,v,r,r,r===3?ink:stripe);
                 }
             }
         }
         const body=name==='Panda'?shade:fur;
-        // Plant one foot while the other kicks. Each animal has a different arm movement.
-        for(const d of [-1,1]) {
-            const kick=max(0,d*swing);
-            const foot=d*(4+round(kick*(type%2?2:5)+jump*3));
-            const lift=round(kick*(name==='Fox'?8:5)+jump*2);
-            const wave=round(8*move(phase,d)*(1-jump)+10*jump);
-            // Draw the whole outline before filling each limb.
-            for (const r of [3,2]) {
-                for(let i=0;i<=5;i++) {
-                    const f=i/5;
-                    const lx=round((1-f)*(lean+d*3)+foot*f), ly=round(-9+f*(7-lift));
-                    const ax=lean+round(d*(5+7*f)), ay=-15-round(f*wave);
-                    oval(lx,ly,r,r,r===3?ink:shade);
-                    oval(ax,ay,r,r,r===3?ink:body);
+        // Outline the entire limb before filling it so bent elbows stay seamless.
+        function limb(color,x,y,endX,endY,bend) {
+            function segment(x1,y1,x2,y2,r) {
+                const steps=max(1,Math.ceil(max(abs(x2-x1),abs(y2-y1))/2));
+                for (let i=0;i<=steps;i++) {
+                    oval(x1+(x2-x1)*i/steps,y1+(y2-y1)*i/steps,r,r,r===3?ink:color);
                 }
             }
-            oval(foot,-2-lift,3,2,name==='Penguin'||name==='Duck'||name==='Owl'?gold:body);
-        }
-        if (name==='Owl') {
-            for (const d of [-1,1]) {
-                const y=-12-round(7*move(phase,d));
-                for (let i=0;i<3;i++) oval(lean+d*(9+i*2),y-i,2,3,i===1?fur:shade);
+            for (const r of [3,2]) {
+                if (bend) {
+                    segment(x,y,bend[0],bend[1],r);
+                    segment(bend[0],bend[1],endX,endY,r);
+                } else segment(x,y,endX,endY,r);
             }
         }
-        oval(lean,-13,8,9,ink);
-        oval(lean,-13,7,8,shade);
-        oval(lean,-14,7,7,body);
-        oval(lean,-12,4,5,cream);
-        if (name==='Owl') {
-            for (const x of [-2,2]) line(shade,lean+x-1,-13,lean+x,-12,lean+x+1,-13);
+        function arms() {
+            for (const d of [-1,1]) {
+                const [reach,lift]=pose.hand(d);
+                const x=lean+d*round(reach*(1-jump)+13*jump);
+                const y=dip-15-round(lift*(1-jump)+10*jump);
+                const elbow=pose.elbow?.(d);
+                const bend=elbow && [lean+d*elbow[0],dip-15-elbow[1]];
+                limb(body,lean+d*5,dip-15,x,y,bend);
+                if (name==='Owl') {
+                    for (let i=0;i<3;i++) oval(x-d*i*2,y+i,2,3,i===1?fur:shade);
+                }
+            }
         }
-        rect(lean-5,-19,11,2,['#49abaf','#ff8065','#c580c3','#ff9965'][type%4]);
+        for (const d of [-1,1]) {
+            const [reach,lift]=pose.foot(d);
+            const x=d*round(reach*(1-jump)+7*jump);
+            const y=-2-round(lift*(1-jump)+2*jump);
+            limb(shade,lean+d*3,dip-9,x,y);
+            oval(x,y,3,2,name==='Penguin'||name==='Duck'||name==='Owl'?gold:body);
+        }
+        if (!pose.front) arms();
+        oval(lean,dip-13,8,9,ink);
+        oval(lean,dip-13,7,8,shade);
+        oval(lean,dip-14,7,7,body);
+        if (pose.turn) {
+            const side=sin(pose.turn), front=cos(pose.turn);
+            if (front>0) oval(round(5*side),-12,round(4*front),5,cream);
+            if (front<.4) {
+                const tail=round(-8*side);
+                oval(tail,-9,4,4,ink);
+                oval(tail,-9,3,3,'#fff');
+            }
+            // Short motion lines trace the spin without rotating the floor shadow.
+            const streak=round(6*sin(pose.turn/2));
+            rect(-13-streak,-11,streak,1,'#fff4ce');
+            rect(13,-15,streak,1,'#fff4ce');
+        } else oval(lean,dip-12,4,5,cream);
+        if (name==='Owl') {
+            for (const x of [-2,2]) line(shade,lean+x-1,dip-13,lean+x,dip-12,lean+x+1,dip-13);
+        }
+        rect(lean-5,dip-19,11,2,['#49abaf','#ff8065','#c580c3','#ff9965'][type%4]);
+        if (pose.front) arms();
     }
 
     function dancer(ctx,b,guest,t,preview) {
         const {rect,oval,star,line,glow}=b;
         const {type,joined}=guest;
-        const {name,fur,liftOff}=cast[type];
+        const {name,fur}=cast[type];
         const age = preview ? 2 : t-joined;
         const enter = max(0,1-age/.42);
-        const phase = t*PI*2 + type*PI/4;
-        const swing = sin(phase);
-        const bounce = abs(cos(phase));
+        const phase = t*PI*2;
+        const pose = cast[type].pose(phase);
         // Everyone jumps together on the last beat of each two-bar phrase.
         const jump = guests.length>1 ? sin(PI*max(0,(t%4-3.5)*2)) : 0;
-        const hop = round(liftOff*bounce**3 + sin(enter*PI)*21 + jump*10);
-        const lean = round(swing*(name==='Penguin'?5:3)*(1-jump));
+        const hop = round((pose.hop || 0)*(1-jump) + sin(enter*PI)*21 + jump*10);
+        const lean = round((pose.lean || 0)*(1-jump));
+        const dip = round((pose.dip || 0)*(1-jump));
         const landing = max(0,1-abs(age-.45)*14);
         ctx.save();
+        ctx.translate(round(pose.slide || 0),0);
         glow(0,0,26,fur+'54');
-        const shimmer=round(4*swing);
+        const accent=phase/2+type*PI/8;
+        const shimmer=round(4*sin(2*accent));
         rect(-9+shimmer,6,17,1,fur+'40');
         rect(-5-shimmer,9,12,1,fur+'26');
         rect(-7+shimmer,12,9,1,fur+'16');
@@ -623,11 +808,11 @@
         oval(0,0,10-round(hop*.18),1,'#130e2b');
         ctx.translate(round((type%2?1:-1)*enter**2*8),-hop+round(landing*2));
         const marine = name==='Crab' || name==='Octopus';
-        if (marine) seaDance(b,cast[type],phase,lean,jump);
-        else landDance(b,cast[type],phase,lean,jump,type);
+        if (marine) seaDance(b,cast[type],pose,phase,lean,jump);
+        else landDance(b,type,pose,phase,lean,dip,jump);
         ctx.save();
-        ctx.translate(lean+round(2*sin(phase-.45)),(marine?-18:-26)+round(swing*swing*2+landing*3));
-        face(b,type,jump>.8 || (t+type*.63)%4>3.85,phase);
+        ctx.translate(lean+round(pose.look || 0),(marine?-18:-26)+dip+round((pose.nod || 0)+landing*3));
+        face(b,type,jump>.8 || (t+type*.63)%4>3.85,phase,pose.turn);
         ctx.restore();
         if (age<.76) {
             for (let i=0;i<7;i++) {
@@ -636,8 +821,8 @@
                 if (age<.55) star(u,v,i%2?gold:'#fff4ce');
                 else rect(u,v,1,1,gold);
             }
-        } else if (sin(phase/2)>.55 && (guests.length<4 || type%2===floor(t)%2)) {
-            const h=-33-round(6*sin(phase/2));
+        } else if (sin(accent)>.55 && (guests.length<4 || type%2===floor(t)%2)) {
+            const h=-33-round(6*sin(accent));
             line('#ffe0a9',16,h,16,h-6,20,h-5);
             rect(13,h,4,2,'#ffe0a9');
         }
@@ -695,7 +880,8 @@
                 const color = colors[abs(row*7+j*13)%colors.length];
                 poly(color+'54',...corners);
                 const scale = .7+row*.12;
-                const margin = Math.ceil(17*scale);
+                // Leave room for outstretched paws and sideways steps at the walls.
+                const margin = Math.ceil(23*scale);
                 const x = round((l1+l2+r1+r2)/4);
                 tiles.push({
                     corners, color, row, scale,
@@ -745,9 +931,10 @@
         if (open) options[next].focus();
     }
 
-    const options = cast.map(({name},type)=>{
+    const options = cast.map(({name,dance},type)=>{
         const button = document.createElement('button');
         button.type = 'button';
+        button.title = dance;
         const icon = choose.querySelector('canvas').cloneNode();
         portrait(icon,type);
         button.append(icon,name);
@@ -756,7 +943,7 @@
             next = type;
             showNext();
             togglePicker(false);
-            status.textContent = name+' selected. Pick a tile or press Add dancer.';
+            status.textContent = name+' selected for '+dance+'. Pick a tile or press Add dancer.';
             add.focus({preventScroll:true});
         });
         return button;
@@ -883,6 +1070,7 @@
         ctx.save();
         ctx.translate(center,0);
         if (layers?.floor!==false) lightFloor(ctx,b,t,!!layers);
+        if (layers?.disco!==false) discoBall(b,t,layers?.floor!==false);
         if (layers?.desk!==false) {
             ctx.drawImage(desk,left,0);
             computer(b,t);
@@ -898,7 +1086,7 @@
         guests.push({tile,type:next,joined:playing?time:time-1});
         guests.sort((a,b)=>a.tile.row-b.tile.row);
         hoverTile = null;
-        status.textContent=cast[next].name+' joined the dance floor. '+guests.length+' dancing.';
+        status.textContent=cast[next].name+' joined with '+cast[next].dance+'. '+guests.length+' dancing.';
         next=(next+1)%cast.length;
         showNext();
         clear.disabled=false;
@@ -1089,7 +1277,8 @@
             desk:'The code cursor, steam and equalizer move independently of the furniture.',
             coder:'The programmer nods to the beat while the hands alternate on the keyboard.',
             floor:'Each tile has its own spot. Dancers look smaller in the back rows, and the ones in front are drawn last.',
-            animals:'The dancers share a beat. Each one has its own timing, kicks and arm movements.'
+            disco:'The mirrored tiles make one full turn every eight beats. Show the floor to see the reflections move.',
+            animals:'Each animal has a signature dance. Watch for the group jump on the eighth beat when two or more join in.'
         };
         updateStudio=()=>{
             if(!studio.open) return;
