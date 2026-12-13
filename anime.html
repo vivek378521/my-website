@@ -14,8 +14,8 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://peculiarvivek.com/my-face.jpeg">
     <meta property="og:image:alt" content="Vivek Khatri">
-    <link rel="icon" href="cat.svg">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="avatar.svg">
+    <link rel="stylesheet" href="style.css?v=14">
     <link rel="alternate" type="application/rss+xml" title="Vivek Khatri · Selected writing" href="/rss.xml">
     <script type="application/ld+json">
 {
@@ -33,7 +33,7 @@
     <a class="skip-link" href="#anime-main">Skip to main content</a>
     <header class="site-header">
         <div class="wrap nav-row">
-            <a class="brand" href="index.html#top" aria-label="Vivek Khatri home"><img src="cat.svg" width="36" height="36" alt="">vivek<span>_</span></a>
+            <a class="brand" href="index.html#top" aria-label="Vivek Khatri home"><img src="avatar.svg" width="32" height="32" alt="">vivek<span>_</span></a>
             <nav class="main-nav" id="navigation" aria-label="Primary">
                 <a href="index.html#top">Home</a>
                 <a href="index.html#projects">Work</a>
@@ -48,25 +48,29 @@
         </div>
     </header>
     <div class="hero compact">
-            <canvas class="skyline" role="img" aria-label="A commuter train passes under cherry blossoms at sunset, with a cat on the platform."></canvas>
-            <div class="scene-controls" role="group" aria-label="Railway scene" hidden>
-                <button type="button" data-scene="sunset" aria-label="Sunset" title="Sunset" aria-pressed="true">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 21h12M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2"/></svg>
-                </button>
-                <button type="button" data-scene="rain" aria-label="Rainy evening" title="Rainy evening" aria-pressed="false">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1A4 4 0 0 1 20 15M9 14l-2 5M14 14l-3 8M18 17l-1 3"/></svg>
-                </button>
-                <button type="button" data-scene="night" aria-label="Starry night" title="Starry night" aria-pressed="false">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10ZM18 3v5M15.5 5.5h5"/></svg>
-                </button>
-                <button type="button" class="motion" aria-label="Pause scene">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M4 1l11 7-11 7z"/></svg>
-                </button>
-            </div>
-            <button type="button" class="cat" aria-label="Pet the cat" hidden>
-                <canvas width="52" height="44" aria-hidden="true"></canvas>
-                <span class="cat-response" role="status"></span>
+        <canvas class="dance-scene" role="img" aria-label="A programmer in headphones types by a city window. Pick a floor tile to place a dancing animal, or use Add dancer."></canvas>
+        <div class="scene-controls" role="group" aria-label="Dance floor" hidden>
+            <button type="button" class="choose-animal" aria-label="Choose animal" aria-expanded="false" aria-controls="animals" title="Choose animal">
+                <canvas width="38" height="34" aria-hidden="true"></canvas>
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
             </button>
+            <div id="animals" role="group" aria-label="Choose the next dancer" hidden></div>
+            <button type="button" class="invite" title="Pick a tile or add a dancer to an open spot">Add dancer</button>
+            <button type="button" class="clear-floor" aria-label="Clear dance floor" title="Clear dance floor">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg>
+            </button>
+            <button type="button" class="music" aria-pressed="false" aria-label="Studio music" title="Turn on music" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                    <path class="mute" d="m17 10 5 5m0-5-5 5"/>
+                    <path class="volume" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+                </svg>
+            </button>
+            <button type="button" class="motion" aria-label="Pause scene">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M4 1l11 7-11 7z"/></svg>
+            </button>
+        </div>
+        <span class="dance-status" role="status"></span>
         <div class="wrap">
             <div class="intro">
                 <h1>Anime shelf<span>.</span></h1>
@@ -609,6 +613,14 @@
                         <p>Boy fights undead.</p>
                     </article>
                 </div>
+                <a class="ticket musings" href="https://musings.peculiarvivek.com/">
+                    <span class="ticket-main">
+                        <span class="ticket-label" aria-hidden="true">VK Railways · Open return</span>
+                        <span class="ticket-destination"><img src="icons/book.svg" alt="">Musings ↗</span>
+                        <span>My short stories, personal reflections, and other writing outside tech.</span>
+                    </span>
+                    <span class="ticket-stub">Read stories ↗</span>
+                </a>
             </section>
         </main>
 
@@ -645,7 +657,6 @@
         </div>
     </footer>
     <script src="script.js?v=7"></script>
-    <script src="oneko.js?v=4"></script>
-    <script src="skyline.js?v=5"></script>
+    <script src="skyline.js?v=10"></script>
 </body>
 </html>

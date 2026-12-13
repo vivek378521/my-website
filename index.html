@@ -16,8 +16,8 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://peculiarvivek.com/my-face.jpeg">
     <meta property="og:image:alt" content="Vivek Khatri">
-    <link rel="icon" href="cat.svg">
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="avatar.svg">
+    <link rel="stylesheet" href="style.css?v=14">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     "name": "Vivek Khatri | Product Engineer",
     "url": "https://peculiarvivek.com/",
     "datePublished": "2024-05-11",
-    "dateModified": "2026-12-12"
+    "dateModified": "2026-12-13"
 }
     </script>
 </head>
@@ -49,7 +49,7 @@
     <a class="skip-link" href="#portal-view">Skip to main content</a>
     <header class="site-header">
         <div class="wrap nav-row">
-            <a class="brand" href="#top" aria-label="Vivek Khatri home"><img src="cat.svg" width="36" height="36" alt="">vivek<span>_</span></a>
+            <a class="brand" href="#top" aria-label="Vivek Khatri home"><img src="avatar.svg" width="32" height="32" alt="">vivek<span>_</span></a>
             <nav class="main-nav" id="navigation" aria-label="Primary">
                 <a href="#top" aria-current="page">Home</a>
                 <a href="#projects">Work</a>
@@ -65,29 +65,33 @@
     </header>
     <main id="portal-view" tabindex="-1">
         <section class="hero" aria-labelledby="name">
-            <canvas class="skyline" role="img" aria-label="A commuter train passes under cherry blossoms at sunset, with a cat on the platform."></canvas>
-            <button type="button" class="inspect" aria-haspopup="dialog" aria-controls="studio" hidden>
+            <canvas class="dance-scene" role="img" aria-label="A programmer in headphones types by a city window. Pick a floor tile to place a dancing animal, or use Add dancer."></canvas>
+            <button type="button" class="inspect" aria-label="Behind the scene" title="Behind the scene" aria-haspopup="dialog" aria-controls="studio" hidden>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
                 <span class="long-label">Behind the scene</span><span class="short-label">Layers</span>
             </button>
-            <div class="scene-controls" role="group" aria-label="Railway scene" hidden>
-                <button type="button" data-scene="sunset" aria-label="Sunset" title="Sunset" aria-pressed="true">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M6 21h12M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2"/></svg>
+            <div class="scene-controls" role="group" aria-label="Dance floor" hidden>
+                <button type="button" class="choose-animal" aria-label="Choose animal" aria-expanded="false" aria-controls="animals" title="Choose animal">
+                    <canvas width="38" height="34" aria-hidden="true"></canvas>
+                    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
                 </button>
-                <button type="button" data-scene="rain" aria-label="Rainy evening" title="Rainy evening" aria-pressed="false">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1A4 4 0 0 1 20 15M9 14l-2 5M14 14l-3 8M18 17l-1 3"/></svg>
+                <div id="animals" role="group" aria-label="Choose the next dancer" hidden></div>
+                <button type="button" class="invite" title="Pick a tile or add a dancer to an open spot">Add dancer</button>
+                <button type="button" class="clear-floor" aria-label="Clear dance floor" title="Clear dance floor">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6"/></svg>
                 </button>
-                <button type="button" data-scene="night" aria-label="Starry night" title="Starry night" aria-pressed="false">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10ZM18 3v5M15.5 5.5h5"/></svg>
+                <button type="button" class="music" aria-pressed="false" aria-label="Studio music" title="Turn on music" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                        <path class="mute" d="m17 10 5 5m0-5-5 5"/>
+                        <path class="volume" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>
+                    </svg>
                 </button>
                 <button type="button" class="motion" aria-label="Pause scene">
                     <svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z"/><path class="play" d="M4 1l11 7-11 7z"/></svg>
                 </button>
             </div>
-            <button type="button" class="cat" aria-label="Pet the cat" hidden>
-                <canvas width="52" height="44" aria-hidden="true"></canvas>
-                <span class="cat-response" role="status"></span>
-            </button>
+            <span class="dance-status" role="status"></span>
             <div class="wrap">
                 <div class="intro">
                     <a href="hire.html" class="availability">Available for work <span aria-hidden="true">↗</span></a>
@@ -163,6 +167,17 @@
                 <a href="https://tech.peculiarvivek.com/archive">Full archive <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             </div>
             <ol class="post-list">
+                <li>
+                    <a class="latest-post" aria-labelledby="latest-title" href="https://tech.peculiarvivek.com/i-built-a-harness-because-i-hate-filling-job-applications">
+                        <div>
+                            <div class="post-meta"><span>Latest</span> <time datetime="2026-12-12">12 Dec 2026</time> · 3 min read</div>
+                            <h3 id="latest-title">I Built a Harness Because I Hate Filling Job Applications</h3>
+                            <p>How many times do I have to type my notice period? I built a tool that remembers my answers and fills out the next form for me to review.</p>
+                            <span class="read-post">Read post <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+                        </div>
+                        <img src="writing/form-filler-harness.png" width="1920" height="1080" alt="" loading="lazy">
+                    </a>
+                </li>
                 <li><a href="https://tech.peculiarvivek.com/simple-is-cool">
                     <time class="post-date" datetime="2026-10-17">17 Oct 2026</time>
                     <span class="post-title">Simple is cool</span>
@@ -203,7 +218,7 @@
                     <h2>About me</h2>
                     <p>I build software from the first API design through launch and the debugging that comes after. Lately I’ve been working on AI tools, data exports, and production reliability.</p>
                     <p>I work with Python, Java, PostgreSQL, Redis, Docker, AWS, and Linux. My favourite data structure is the queue.</p>
-                    <p>Off the clock, I’m into anime and trains. That’s how a commuter train ended up on my homepage.</p>
+                    <p>Off the clock, I’m into anime and trains.</p>
                 </div>
                 <img src="my-face.jpeg" alt="Vivek Khatri" loading="lazy" width="154" height="154">
             </div>
@@ -215,6 +230,14 @@
                 </a>
                 <a class="ticket-stub" href="anime.html#anime-pick">Surprise me ↗</a>
             </div>
+            <a class="ticket musings" href="https://musings.peculiarvivek.com/">
+                <span class="ticket-main">
+                    <span class="ticket-label" aria-hidden="true">VK Railways · Open return</span>
+                    <span class="ticket-destination"><img src="icons/book.svg" alt="">Musings ↗</span>
+                    <span>My short stories, personal reflections, and other writing outside tech.</span>
+                </span>
+                <span class="ticket-stub">Read stories ↗</span>
+            </a>
             <details id="principles">
                 <summary>How I work <span lang="hi">सिद्धांत</span></summary>
                 <p>I look for failure modes early, write code and docs that I can still understand six months later at 2 a.m., and use real traffic to learn what needs hardening.</p>
@@ -304,30 +327,30 @@
     </footer>
     <dialog id="studio" aria-labelledby="studio-title">
         <form method="dialog" class="studio-head">
-            <img src="icons/train.svg" width="30" height="30" alt="">
+            <img src="avatar.svg" width="30" height="30" alt="">
             <h2 id="studio-title">Behind the scene</h2>
             <button aria-label="Close" autofocus>×</button>
         </form>
         <div class="studio-preview">
-            <canvas role="img" aria-label="Railway scene with the selected layers"></canvas>
+            <canvas role="img" aria-label="Studio with the selected layers"></canvas>
         </div>
         <div class="studio-body">
             <div class="timeline">
-                <label for="journey">Train journey</label>
-                <output for="journey"></output>
+                <label for="loop">Dance loop</label>
+                <output for="loop"></output>
             </div>
-            <input id="journey" type="range" min="0" max="1000" value="0">
+            <input id="loop" type="range" min="0" max="1000" value="0">
             <fieldset>
                 <legend>Visible layers</legend>
-                <label><input type="checkbox" name="backdrop" checked>Landscape</label>
-                <label><input type="checkbox" name="train" checked>Train</label>
-                <label><input type="checkbox" name="weather" checked>Weather</label>
-                <label><input type="checkbox" name="platform" checked>Platform</label>
-                <label><input type="checkbox" name="cat" checked>Cat</label>
+                <label><input type="checkbox" name="backdrop" checked>City</label>
+                <label><input type="checkbox" name="desk" checked>Desk</label>
+                <label><input type="checkbox" name="coder" checked>Programmer</label>
+                <label><input type="checkbox" name="floor" checked>Floor</label>
+                <label><input type="checkbox" name="animals" checked>Dancers</label>
             </fieldset>
             <p class="studio-note" aria-live="polite"></p>
             <div class="studio-foot">
-                <a href="skyline.js" target="_blank" rel="noopener">View source ↗</a>
+                <a href="skyline.js?v=10" target="_blank" rel="noopener">View source ↗</a>
                 <button type="button" class="reset-frame">Reset</button>
                 <button type="button" class="btn btn-primary save-frame">Save PNG</button>
             </div>
@@ -335,7 +358,6 @@
     </dialog>
 
     <script src="script.js?v=7"></script>
-    <script src="oneko.js?v=4"></script>
-    <script src="skyline.js?v=6"></script>
+    <script src="skyline.js?v=10"></script>
 </body>
 </html>
