@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imagination | Vivek Khatri</title>
+    <meta name="description" content="Vivek Khatri’s collection of offbeat animations and images, from a lightsaber duel between big cats to a midnight shuttle landing.">
+    <link rel="canonical" href="https://peculiarvivek.com/imagination/">
+    <meta property="og:url" content="https://peculiarvivek.com/imagination/">
+    <meta property="og:title" content="Imagination | Vivek Khatri">
+    <meta property="og:description" content="Offbeat animations and images by Vivek Khatri.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://peculiarvivek.com/imagination/duel.png">
+    <meta property="og:image:alt" content="A tiger and a lion cross glowing lightsabers at sunset.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="/avatar.svg">
+    <link rel="stylesheet" href="/style.css?v=15">
+    <link rel="stylesheet" href="/imagination/gallery.css">
+    <script src="/script.js?v=7" defer></script>
+    <script type="module" src="/imagination/duel.js"></script>
+    <script type="module" src="/imagination/landing.js"></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#gallery">Skip to gallery</a>
+    <header class="site-header">
+        <div class="wrap nav-row">
+            <a class="brand" href="/#top" aria-label="Vivek Khatri home"><img src="/avatar.svg" width="32" height="32" alt="">vivek<span>_</span></a>
+            <nav class="main-nav" id="navigation" aria-label="Primary">
+                <a href="/#top">Home</a>
+                <a href="/#projects">Work</a>
+                <a href="/#writing">Writing</a>
+                <a href="/#profile">About</a>
+                <a href="/anime.html">Anime</a>
+                <a href="/imagination" aria-current="page">Imagination</a>
+            </nav>
+            <a class="resume" href="https://drive.google.com/file/d/19u60tpVoP3Eobx84eJMV3_ifc8-gaAai/view?usp=drive_link" target="_blank" rel="noopener">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+        </div>
+    </header>
+    <main class="wrap" id="gallery">
+        <h1>Imagination<span>.</span>
+            <svg viewBox="0 0 40 36" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="#ffae80" d="M11 9h3v6h3v4h3v2h5v3h-5v2h-3v4h-3v6h-3v-6H8v-4H5v-2H0v-3h5v-2h3v-4h3z"/>
+                <path fill="#fff0bd" d="M12 17h1v4h4v3h-4v4h-1v-4H8v-3h4zM28 0h2v5h2v2h4v2h-4v2h-2v5h-2v-5h-2V9h-4V7h4V5h2z"/>
+                <path fill="#b09bff" d="M34 23h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+            </svg>
+        </h1>
+        <p>Offbeat animations, images, and other things I dream up.</p>
+
+        <figure id="endless-duel">
+            <div class="scene">
+                <canvas width="480" height="232" role="img" aria-label="A striped tiger and a lion duel with lightsabers by a mountain lake. The sun sets, stars come out, and the duel carries on through sunrise."></canvas>
+                <div class="targets" hidden>
+                    <button type="button" class="sky" aria-label="Change the time of day"></button>
+                    <button type="button" class="tiger" aria-label="Make the tiger pounce"></button>
+                    <button type="button" class="lion" aria-label="Make the lion pounce"></button>
+                </div>
+            </div>
+            <figcaption>
+                <h2><span>01</span>The Endless Duel</h2>
+                <div class="settings" role="group" aria-label="Duel settings" hidden>
+                    <button class="sound" type="button" aria-pressed="false">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></svg>
+                        Sound
+                    </button>
+                    <button class="motion" type="button" aria-pressed="true">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M1 17h12a3 3 0 1 1-3 3"/></svg>
+                        Motion
+                    </button>
+                </div>
+                <p>A tiger, a lion, two lightsabers. Neither of them has a bedtime.</p>
+                <p class="hint" hidden>Tap either cat to make it pounce. Tap the sky to change the time of day.</p>
+            </figcaption>
+        </figure>
+
+        <figure id="midnight-shuttle">
+            <div class="scene">
+                <canvas width="480" height="232" role="img" aria-label="A person in an orange jacket leans over a balcony with a cat beside them. Across the bay, a spacecraft settles onto a glowing landing pad beneath a ringed planet."></canvas>
+                <button class="wish" type="button" aria-label="Send a shooting star across the sky" hidden></button>
+            </div>
+            <figcaption>
+                <h2><span>02</span>The Midnight Shuttle</h2>
+                <div class="settings" role="group" aria-label="Shuttle settings" hidden>
+                    <button class="motion" type="button" aria-pressed="true">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M1 17h12a3 3 0 1 1-3 3"/></svg>
+                        Motion
+                    </button>
+                </div>
+                <p>We both know the schedule. Only one of us pays rent.</p>
+                <p class="hint" hidden>Tap the sky to send a shooting star across the bay.</p>
+            </figcaption>
+        </figure>
+    </main>
+</body>
+
+</html>

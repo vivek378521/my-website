@@ -64,8 +64,8 @@ h3 { font-size: 1.32rem }
     box-shadow: 0 0 0 3px #ffae8026;
 }
 @media (min-width: 781px) {
-    .nav-row .main-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; width: min(40vw, 480px); text-align: center; margin-top: -8px }
-    .nav-row .main-nav::before { left: 10%; right: 10% }
+    .nav-row .main-nav { display: grid; grid-template-columns: repeat(5, 1fr) 1.4fr; gap: 0; width: min(52vw, 580px); text-align: center; margin-top: -8px }
+    .nav-row .main-nav::before { left: calc(50% / 6.4); right: calc(70% / 6.4) }
     .nav-row .main-nav a { padding-bottom: 14px }
 }
 .resume, .btn { gap: 10px; border: 1px solid #ffffff3b; color: var(--white); padding: 8px 16px; border-radius: 8px; font-size: .92rem; font-weight: 600; justify-content: center }

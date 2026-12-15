@@ -1,0 +1,64 @@
+#gallery { padding-block: clamp(32px, 5vh, 64px) 80px }
+#gallery h1 { font-size: clamp(2.55rem, 5vw, 4.1rem) }
+#gallery h1 svg { width: .69em; vertical-align: .16em; margin-left: .04em }
+#gallery > p { margin-top: 10px; font-size: clamp(1rem, 1.55vw, 1.18rem) }
+#gallery figure { margin-top: clamp(24px, 3.8vh, 42px) }
+#gallery figure + figure { margin-top: clamp(40px, 6vw, 76px); scroll-margin-top: 24px }
+#gallery figcaption {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 16px;
+    position: relative;
+    margin-top: -2%;
+}
+#gallery h2 { font-size: clamp(1.22rem, 2.5vw, 1.7rem) }
+#gallery h2 span { color: var(--peach); font: 500 .68em var(--mono); letter-spacing: 0 }
+#gallery h2 span::after { content: '/'; margin-left: 13px; color: #60647c }
+#gallery figcaption p { grid-column: 1/-1 }
+.hint { font-size: .9rem; color: var(--muted) }
+.scene { position: relative }
+.scene canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480/232;
+    border-radius: 14px 14px 0 0;
+    image-rendering: pixelated;
+    object-fit: cover;
+    mask-image: linear-gradient(black 80%, transparent 96%);
+}
+#endless-duel canvas { background: url(duel.png) center / cover }
+#midnight-shuttle canvas { background: url(landing.png) center / cover }
+.wish { position: absolute; inset: 0 0 15%; touch-action: manipulation; outline-offset: -5px; border-radius: 12px }
+.targets {
+    position: absolute;
+    inset: 0 0 14%;
+    display: grid;
+    grid-template-rows: 33% 1fr;
+    grid-template-columns: 1fr 1fr;
+}
+.targets button { touch-action: manipulation; outline-offset: -5px; border-radius: 12px }
+.sky { grid-column: 1/-1 }
+.settings, .settings button { display: flex; align-items: center }
+.settings { gap: 24px; font: .85rem var(--mono) }
+.settings button { gap: 8px; min-height: 44px }
+.settings button[aria-pressed="true"] { color: var(--peach) }
+.settings button:hover { color: var(--white) }
+.settings .icon { width: 18px; height: 18px; fill: none }
+.sound[aria-pressed="true"] .off, .sound[aria-pressed="false"] .on { display: none }
+@media (min-width: 961px) and (max-height: 820px) {
+    #gallery { padding-top: 26px }
+    #gallery h1 { font-size: 3.25rem }
+    #gallery figure { margin-top: 22px }
+}
+@media (max-width: 680px) {
+    .scene canvas { aspect-ratio: 1.54 }
+    #gallery figcaption { grid-template-columns: 1fr; gap: 8px; margin-top: 4px }
+    #gallery h2 { gap: 8px }
+    #gallery h2 span::after { margin-left: 8px }
+    .settings { grid-row: 4 }
+}
+@media (max-width: 370px) {
+    #gallery h1 { font-size: 11vw }
+}
