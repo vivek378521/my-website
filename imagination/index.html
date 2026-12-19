@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Imagination | Vivek Khatri</title>
-    <meta name="description" content="Vivek Khatri’s collection of offbeat animations and images, from a lightsaber duel between big cats to a midnight shuttle landing.">
+    <meta name="description" content="Vivek Khatri’s collection of offbeat animations and images, from a lightsaber duel between big cats to a midnight shuttle landing and a levitating yogi.">
     <link rel="canonical" href="https://peculiarvivek.com/imagination/">
     <meta property="og:url" content="https://peculiarvivek.com/imagination/">
     <meta property="og:title" content="Imagination | Vivek Khatri">
@@ -20,6 +20,7 @@
     <script src="/script.js?v=7" defer></script>
     <script type="module" src="/imagination/duel.js"></script>
     <script type="module" src="/imagination/landing.js"></script>
+    <script type="module" src="/imagination/orbit.js"></script>
 </head>
 
 <body>
@@ -92,6 +93,24 @@
                 </div>
                 <p>We both know the schedule. Only one of us pays rent.</p>
                 <p class="hint" hidden>Tap the sky to send a shooting star across the bay.</p>
+            </figcaption>
+        </figure>
+
+        <figure id="levitating-yogi">
+            <div class="scene">
+                <canvas width="1200" height="580" role="img" aria-label="A yogi meditates beside a lake at dusk, levitates, and dissolves into stardust. The scene shifts to the lunar surface where the yogi reappears beneath a distant Earth."></canvas>
+                <button class="wish" type="button" aria-label="Skip to next phase" hidden></button>
+            </div>
+            <figcaption>
+                <h2><span>03</span>One Breath Away</h2>
+                <div class="settings" role="group" aria-label="Yogi settings" hidden>
+                    <button class="motion" type="button" aria-pressed="true">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h11a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M1 17h12a3 3 0 1 1-3 3"/></svg>
+                        Motion
+                    </button>
+                </div>
+                <p>Inhale by the lake. Exhale on the Moon.</p>
+                <p class="hint" hidden>Tap the scene to skip to the next phase.</p>
             </figcaption>
         </figure>
     </main>
