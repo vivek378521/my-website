@@ -32,6 +32,7 @@
 #midnight-shuttle canvas { background: url(landing.png) center / cover }
 #levitating-yogi canvas { image-rendering: auto; background: linear-gradient(#050818, #1a1f5e 60%, #0a0e2a) }
 .wish { position: absolute; inset: 0 0 15%; touch-action: manipulation; outline-offset: -5px; border-radius: 12px }
+#varmala .wish { inset: 0 }
 .targets {
     position: absolute;
     inset: 0 0 14%;

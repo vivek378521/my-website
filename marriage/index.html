@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Vivek Khatri · A personal introduction</title>
+    <link rel="icon" href="/avatar.svg">
+    <link rel="stylesheet" href="/style.css?v=15">
+    <style>
+        body { background: radial-gradient(ellipse at top, #361b31, var(--night) 38rem); }
+        main { width: min(680px, 88%); margin: auto; padding: 36px 0 70px; }
+        header, footer, figcaption { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        header, dt, figcaption { font: .84rem/1.5 var(--mono); color: var(--peach); }
+        header span { font-size: 1.2rem; }
+        article { display: grid; grid-template-columns: 1fr 27%; gap: 24px; align-items: center; margin: 54px 0 34px; }
+        img { width: 100%; border-radius: 50% 50% 10px 10px; border: 2px solid #f4ba82; }
+        h1, h2 { font: normal clamp(2.2rem, 7vw, 4rem)/1.1 Georgia, serif; letter-spacing: -.035em; color: #fff1df; margin-bottom: 14px; }
+        h2 { font-size: 2rem; }
+        main p { line-height: 1.7; font-size: 1.06rem; }
+        dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 24px 0; border-block: 1px solid #57384a; }
+        dd { color: var(--white); margin-top: 4px; }
+        section, figure, footer { margin-top: 38px; }
+        .scene { position: relative; }
+        canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 14px; }
+        .wish { position: absolute; inset: 0; width: 100%; touch-action: manipulation; }
+        figcaption { margin-top: 10px; font-size: .77rem; }
+        .motion { border: 1px solid #664353; padding: 4px 10px; border-radius: 20px; }
+        .motion[aria-pressed=true]::before { content: 'Ⅱ '; }
+        .motion[aria-pressed=false]::before { content: '▶ '; }
+        footer { border-top: 1px solid #57384a; padding-top: 24px; flex-wrap: wrap; }
+        @media(max-width:540px) {
+            article { grid-template-columns: 1fr; margin-top: 32px; gap: 18px; }
+            img { grid-row: 1; width: 115px; }
+            dl { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script type="module" src="/imagination/varmala.js"></script>
+</head>
+<body>
+<main>
+    <header><a href="/">← Vivek’s website</a><span lang="hi">शुभ विवाह</span></header>
+    <article>
+        <div>
+            <h1>Hi, I’m Vivek.</h1>
+            <p>I’m a software engineer in Nagpur. I’m looking for someone to build a life with, and I’d like to tell you a little about mine.</p>
+        </div>
+        <img src="/my-face.jpeg" alt="Vivek Khatri">
+    </article>
+    <dl>
+        <div><dt>About me</dt><dd>27 years old · 5′7″ · Never married</dd></div>
+        <div><dt>Faith and mother tongue</dt><dd>Hindu · Sindhi</dd></div>
+        <div><dt>Education</dt><dd>B.Tech in Information Technology</dd></div>
+        <div><dt>Lifestyle</dt><dd>Vegetarian · I don’t smoke or drink</dd></div>
+    </dl>
+    <section>
+        <h2>Beyond work</h2>
+        <p>I’m an only child, and family is a big part of my life. I’m fairly quiet and like to think things through. In my spare time I write short stories and read fiction. If you’ve read Terry Pratchett, I’d love to hear which Discworld book you’d recommend after <em>Raising Steam</em>.</p>
+        <p style="margin-top: 1em">I love a little whimsy in everyday life. I hope we’re still making up silly stories and laughing at our own jokes when we’re eighty. In the meantime, tap the two tiny pixel people below and see what happens.</p>
+    </section>
+    <figure id="varmala">
+        <div class="scene">
+            <canvas width="480" height="232" role="img" aria-label="A bride and groom exchange garlands under a marigold mandap."></canvas>
+            <button class="wish" aria-label="Shower the couple with flowers" hidden></button>
+        </div>
+        <figcaption>
+            <span class="hint" hidden>Tap the scene to shower us with flowers.</span>
+            <div class="settings" hidden><button class="motion" aria-pressed="true">Motion</button></div>
+        </figcaption>
+    </figure>
+    <section>
+        <h2>What I hope for</h2>
+        <p>I’d like to meet someone kind and emotionally mature who values family and enjoys her work. I want us to be able to talk honestly when we disagree, make decisions together and make room for both our careers.</p>
+    </section>
+    <footer>
+        <p>What’s something you’ve been enjoying lately?</p>
+        <a class="btn btn-primary" href="mailto:vvk3785@gmail.com?subject=A%20personal%20introduction">Say hello →</a>
+    </footer>
+</main>
+</body>
+</html>
