@@ -1,0 +1,17 @@
+.miniature { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px }
+.page .miniature, .flow { max-width: 540px }
+#more-projects a { position: relative }
+#more-projects .miniature {
+    position: absolute; top: 50%; right: 40px; width: 128px; transform: translateY(-50%);
+    opacity: 0; pointer-events: none; transition: opacity .22s; border-radius: 6px;
+}
+#more-projects a:is(:hover,:focus) .miniature { opacity: 1 }
+.flow { margin-bottom: 24px }
+.steps { display: flex; align-items: center; margin: 12px 0; gap: 6px }
+.steps button { flex: 1; border: 1px solid var(--border); border-radius: 6px; font: clamp(.72rem,2vw,.9rem) var(--mono); min-height: 44px }
+.steps button[aria-pressed=true], .steps button:hover { color: var(--peach); border-color: currentColor }
+.flow output { display: block; font: 1rem/1.5 system-ui,sans-serif; min-height: 3em }
+@media(max-width:780px) {
+    #more-projects .miniature { width: min(28vw,128px); right: 28px }
+}
+@media(prefers-reduced-motion:reduce) { .miniature { transition: none !important } }

@@ -90,7 +90,31 @@
         return layer;
     }
 
+    const lamps = [];
+    function skylineMotion({rect,star},t) {
+        for (const [x,y,phase] of lamps) {
+            const dim = (t+phase)%19;
+            if (dim<5) rect(x,y,2,2,'#252047');
+        }
+        // Keep each trail behind the window frame.
+        const plane=round((t%39)*10)-190;
+        if (plane<185) {
+            for (let i=0;i<7;i++) {
+                const x=plane-i;
+                if ((x+215)%110<7) continue;
+                rect(x,32-floor(plane/19),1,1,i===0?'#ffad98':i===2?'#ffefda':'#fff0bc40');
+            }
+        }
+        const streak=(t+19)%31;
+        if (streak<.56) {
+            const x=round(98-streak*119), y=round(7+streak*55);
+            for (let i=0;i<14;i++) rect(x+i,y-round(i*.46),1,1,'rgba(255,230,206,'+(.68-i*.048)+')');
+            if (streak<.32) star(x,y,'#fff2d0');
+        }
+    }
+
     function city({rect,line,poly,oval,glow,gradient,star}) {
+        lamps.length=0;
         let seed = 818;
         const rand = n => floor((seed = seed*16807 % 2147483647)/2147483647*n);
         rect(left,0,width,170,gradient(0,108,'#121337','#373276','#81539c','#ec8390','#ffbb81'));
@@ -99,8 +123,8 @@
             if (i%21 === 0) star(x,y,'#ffeacd');
             else rect(x,y,1,1,['#ffffff55','#fff6ceaa','#ffddc944'][i%3]);
         }
-        glow(-43,44,74,'#ffad8277');
-        glow(-43,44,31,'#ffcb8488');
+        glow(-43,44,74,'#ffad8260');
+        glow(-43,44,31,'#ffcb8470');
         oval(-43,44,15,15,gradient(29,30,'#fff9d0','#ffe1ad','#ffa985'));
         for (let i=0;i<26;i++) {
             const x = left+rand(width), y = 37+rand(50);
@@ -112,25 +136,32 @@
         rect(-72,51,23,1,'#ffbd9e');
         rect(-36,54,26,1,'#ffbb97');
         rect(-33,56,36,1,'#ffa890');
+        const towers=[[-133,57],[-113,77],[61,64],[127,46]];
         // Silhouettes, rooftop details and lit apartment windows.
         for (let i=0;i<3;i++) {
             const wall = ['#895480','#503768','#252047'][i];
             for (let x=left; x<right;) {
                 const w = 8+i*5+rand(13), y = 78+i*15+rand(26);
                 rect(x,y,w,150-y,wall);
-                rect(x,y,2,150-y,'#ff9f9240');
+                rect(x,y,2,150-y,'#ff9f9235');
                 rect(x+2,y-3,w-6,3,wall);
                 if (rand(3)===0) rect(x+4,y-10,1,10,wall);
                 for (let u=3;u<w-1;u+=4) {
                     for (let v=y+3;v<141;v+=5) {
                         if (rand(4)) continue;
+                        const column=x+u;
+                        const pane=((column-5)%110+110)%110;
+                        if (i===2 && v<130 && (column+3*v)%7===0 && pane>=7 && pane<109 &&
+                            !towers.some(([start])=>column>=start-1 && column<start+15)) {
+                            lamps.push([column,v,abs(column+v)%19]);
+                        }
                         rect(x+u,v,2,2,['#ffcc8d','#fc918e','#c79ccc','#ffdfaa'][rand(4)]);
                     }
                 }
                 x+=w+rand(3);
             }
         }
-        for (const [x,y] of [[-133,57],[-113,77],[61,64],[127,46]]) {
+        for (const [x,y] of towers) {
             const antenna=x===61 ? 11 : 18;
             rect(x+6,y-antenna,1,antenna+1,'#362756');
             rect(x+6,y-antenna,1,2,'#ff8684');
@@ -285,12 +316,6 @@
         rect(-10,110,2,1,'#68ffc9');
         rect(-38,121,38,4,ink);
         for(let i=0;i<12;i++) rect(-37+i*3,121,2,2,'#9e85a8');
-        // Mug.
-        rect(-84,115,5,6,'#ffb070');
-        rect(-84,116,3,3,edge);
-        rect(-92,113,10,10,'#d57054');
-        rect(-92,114,3,8,'#ffd49a');
-        rect(-92,112,10,2,'#ffe4b1');
         // Stack of books and a small speaker.
         for(let i=0;i<3;i++) {
             rect(48+i*2,119-i*4,19,4,['#544487','#bd6756','#386477'][i]);
@@ -318,17 +343,34 @@
             const h=round(3+2*sin(t*PI*4+i));
             rect(-25+i*3,105-h,2,h,'#ef94b2');
         }
-        glow(-38,91,42,'#798aff30');
-        for (let i=0;i<2;i++) {
-            const y = 109-floor((t*9+i*6)%12);
-            const x = round(-87+sin(t*PI+i)*2);
-            line('#ffeac880',x,y,x+1,y-2,x,y-4);
-        }
+        glow(-38,91,42,'#839aff26');
     }
 
-    function programmer(ctx,{rect,line,poly,oval,glow},t) {
+    function mug(ctx,{rect,line},t,lift) {
+        ctx.save();
+        ctx.translate(round(-42+47*lift),round(112-26*lift-5*sin(PI*lift)));
+        ctx.rotate(.32*lift);
+        rect(-2,3,6,6,'#ffb070');
+        rect(0,4,3,3,edge);
+        rect(-10,1,10,10,'#d57054');
+        rect(-10,2,3,8,'#ffd49a');
+        rect(-10,0,10,2,'#ffe4b1');
+        if (!lift) for (let i=0;i<2;i++) {
+            const y=-3-floor((t*9+i*6)%12), x=round(-5+sin(t*PI+i)*2);
+            line('#ffeac880',x,y,x+1,y-2,x,y-4);
+        }
+        ctx.restore();
+    }
+
+    function programmer(ctx,b,t) {
+        const {rect,line,poly,oval,glow}=b;
         const shadow='#893954', orange='#ed7449', sun='#ffb565';
         const beat = t*PI*2;
+        const cycle=t%42;
+        const pose=(at,hold)=>.5+.5*cos(PI*min(1,max(0,abs(cycle-at)-hold)/.76));
+        const adjust=pose(8,.38), reach=pose(21,1.32), sip=pose(21,.55), stretch=pose(35,.55);
+        const idle=adjust+reach+stretch;
+        mug(ctx,b,t,sip);
         // Bent knees, trainers and chair base.
         poly(ink,-24,133,32,132,32,151,-8,151,-15,170,-29,170);
         poly('#313051',-22,135,15,135,9,144,-14,147,-24,163);
@@ -351,7 +393,8 @@
         line('#72314c',25,94,38,96,43,94);
         // Two wrists alternate on the keys.
         for(let i=0;i<2;i++) {
-            const x=-33+13*i, y=117+round(1.5*sin(beat*4+i*PI))+2*i;
+            if (i && idle) break;
+            const x=-33+13*i, y=117+round(1.2*(1-idle)*sin(beat*2+i*PI))+2*i;
             poly(ink,x-2,y+5,x+1,y,x+8,y-2,x+14,y+1,x+13,y+6);
             poly('#f69664',x,y+4,x+2,y,x+7,y-1,x+13,y+2,x+12,y+5);
             line('#ffdfae',x,y+3,x+3,y,x+8,y);
@@ -362,19 +405,21 @@
                 line(orange,x+10,y,6,111);
             }
         }
-        poly(ink,-10,116,4,116,8,102,15,98,24,102,20,126,14,132,-10,127);
-        poly(orange,-8,117,6,117,9,104,15,100,22,103,18,126,13,130,-8,126);
-        poly(shadow,-8,124,12,124,17,119,21,105,18,126,13,130,-8,126);
-        line(sun,-8,117,5,117,9,104,14,100,19,101);
-        line('#ae4148',4,118,9,120,6,116,11,117);
-        rect(-9,117,3,9,'#a34447');
+        if (!idle) {
+            poly(ink,-10,116,4,116,8,102,15,98,24,102,20,126,14,132,-10,127);
+            poly(orange,-8,117,6,117,9,104,15,100,22,103,18,126,13,130,-8,126);
+            poly(shadow,-8,124,12,124,17,119,21,105,18,126,13,130,-8,126);
+            line(sun,-8,117,5,117,9,104,14,100,19,101);
+            line('#ae4148',4,118,9,120,6,116,11,117);
+            rect(-9,117,3,9,'#a34447');
+        }
         line(ink,9,124,27,124,27,140);
         rect(7,123,23,4,ink);
         rect(8,123,17,1,'#835379');
 
         // Profile, loose hair, glasses and headphones nod together.
         ctx.save();
-        ctx.translate(round(sin(beat)),round(1.5*sin(beat*2)));
+        ctx.translate(round(.7*(1-idle)*sin(beat-PI/3)+4*stretch),round((1-idle)*1.25*sin(beat)-3*stretch));
         poly(ink,3,60,31,58,38,83,23,89,12,94,6,92,5,84,1,83,4,76);
         poly('#dc7259',5,62,32,64,28,81,21,87,12,92,7,91,6,83,3,82,6,76);
         poly('#ffac72',5,65,14,74,12,84,16,89,9,91,7,89,6,83,3,82,6,76);
@@ -403,6 +448,27 @@
         line('#654058',27,52,30,56,30,66);
         glow(7,80,17,'#74dfff40');
         ctx.restore();
+
+        if (idle) {
+            // Lift the near hand, keeping the upper sleeve anchored at the shoulder.
+            const x=round(-14+43*adjust-25*reach+47*sip+17*stretch);
+            const y=round(121-44*adjust-3*reach-26*sip-5*sin(PI*sip)-80*stretch);
+            const elbow=round(10-22*reach+25*sip+24*adjust-21*stretch);
+            const joint=round(125-23*adjust-11*sip-51*stretch);
+            for (const [radius,color] of [[8,ink],[6,orange]]) {
+                for (const [ax,ay,bx,by] of [[15,106,elbow,joint],[elbow,joint,x,y]]) {
+                    const scale=radius/Math.hypot(bx-ax,by-ay);
+                    const dx=round((ay-by)*scale), dy=round((bx-ax)*scale);
+                    poly(color,ax+dx,ay+dy,bx+dx,by+dy,bx-dx,by-dy,ax-dx,ay-dy);
+                    oval(ax,ay,radius,radius,color);
+                    oval(bx,by,radius,radius,color);
+                }
+            }
+            line(sun,elbow-4,joint-3,x-4,y-2);
+            oval(x,y,6,6,ink);
+            oval(x,y,5,5,'#f69664');
+            line('#ffdfae',x-4,y,x-3,y-3,x+2,y-4);
+        }
 
         // Padded chair back.
         poly(ink,22,104,26,100,52,100,56,105,49,142,45,151,1,151,-1,143,4,138,19,138);
@@ -1069,11 +1135,13 @@
         if (layers?.backdrop!==false) ctx.drawImage(background,0,0);
         ctx.save();
         ctx.translate(center,0);
+        if (layers?.backdrop!==false) skylineMotion(b,t);
         if (layers?.floor!==false) lightFloor(ctx,b,t,!!layers);
         if (layers?.disco!==false) discoBall(b,t,layers?.floor!==false);
         if (layers?.desk!==false) {
             ctx.drawImage(desk,left,0);
             computer(b,t);
+            if (layers?.coder===false) mug(ctx,b,t,0);
         }
         if (layers?.coder!==false) programmer(ctx,b,t);
         if (layers?.animals!==false) drawGuests(ctx,t,!!layers);
@@ -1273,7 +1341,7 @@
         const note=studio.querySelector('.studio-note');
         const save=studio.querySelector('.save-frame');
         const notes={
-            backdrop:'The skyline and lights are drawn once and reused for every frame.',
+            backdrop:'The buildings stay fixed while windows go dark and a plane crosses the sky.',
             desk:'The code cursor, steam and equalizer move independently of the furniture.',
             coder:'The programmer nods to the beat while the hands alternate on the keyboard.',
             floor:'Each tile has its own spot. Dancers look smaller in the back rows, and the ones in front are drawn last.',

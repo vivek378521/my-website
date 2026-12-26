@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>404 · Last train home | Vivek Khatri</title>
+    <link rel="icon" href="/avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css?v=17">
+    <script defer src="/favicon.js"></script>
+    <style>
+        body { min-height: 100svh; display: grid; place-items: center; text-align: center }
+        main { width: min(100%, 960px); padding: 32px 0 }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 24px 0 10px }
+        p { margin: 0 24px 26px }
+        main > svg { width: 100%; display: block }
+        @media (prefers-reduced-motion:no-preference) {
+            #halo { animation: glow 4s ease-in-out infinite alternate }
+            @keyframes glow { to { opacity: .5 } }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <svg viewBox="0 0 360 132" role="img" aria-label="Vivek waits alone under a lamp on platform 404." shape-rendering="crispEdges">
+        <defs>
+            <radialGradient id="lamp"><stop stop-color="#ffcb86" stop-opacity=".45"/><stop offset="1" stop-color="#ffd597" stop-opacity="0"/></radialGradient>
+            <pattern id="ties" width="15" height="10" patternUnits="userSpaceOnUse"><path fill="#48344e" d="M4 0h5l-4 10H0z"/></pattern>
+        </defs>
+        <image href="/icons/railway.svg" x="-60" width="480" height="100"/>
+        <path fill="#29243c" d="M0 88h360v26H0z"/>
+        <path fill="#ab786f" d="M0 88h360v2H0zm0 18h360v2H0z"/>
+        <path d="M0 102h360" stroke="#ffbc86" stroke-width="2" stroke-dasharray="10 4"/>
+        <path fill="url(#ties)" d="M0 120h360v10H0z"/>
+        <path stroke="#776489" stroke-width="2" d="M0 120h360M0 128h360"/>
+        <path fill="#121125" d="M127 36h4v61h-4zm0-2h32v4h-32zm19 52h67v4h-67zm4 3h4v9h-4zm55 0h4v9h-4z"/>
+        <path fill="#a55e59" d="M145 74h68v5h-68zm0 6h68v4h-68zm0 5h68v2h-68z"/>
+        <path fill="#ffe0a2" d="M141 38h17v3h-17z"/>
+        <circle id="halo" cx="150" cy="40" r="49" fill="url(#lamp)"/>
+        <path fill="#111227" d="M169 85h18v13h-7v-8h-4v8h-8zM238 54h3v43h-3z"/>
+        <path fill="#ee774c" d="M169 73h17v13h-17zM166 76h3v8h-3zm20 0h3v8h-3z"/>
+        <image href="/avatar.svg" x="167" y="55" width="21" height="21"/>
+        <rect x="218" y="44" width="43" height="22" fill="#222039" stroke="#ffc490" stroke-width="2"/>
+        <path stroke="#ffdeac" stroke-width="2" fill="none" d="M225 49v7h7m-2-7v12m6-11h6v10h-6zM247 49v7h7m-2-7v12"/>
+    </svg>
+    <h1>Platform 404</h1>
+    <p>Looks like the last train left without us.</p>
+    <a class="btn" href="/">Take me home →</a>
+</main>
+</body>
+</html>

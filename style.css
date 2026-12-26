@@ -16,7 +16,7 @@
 body {
     background: var(--night);
     color: var(--text);
-    font: 1rem/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font: 1rem/1.62 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 a { text-decoration: none; color: inherit }
@@ -96,18 +96,18 @@ h3 { font-size: 1.32rem }
 .hero::after {
     content: '';
     z-index: -1;
-    background: linear-gradient(90deg, #0d101dfc, #101325f5 25%, #111427dc 39%, transparent 60%);
-    mask-image: linear-gradient(#000 47%, transparent 66%);
+    background: linear-gradient(90deg, #0d101dfc, #101325f7 29%, #111427e8 40%, transparent 59%);
+    mask-image: linear-gradient(#000 53%, transparent 68%);
     pointer-events: none;
 }
-.intro { padding: 52px 0 clamp(225px, 20vw, 295px); width: 51%; max-width: 560px }
+.intro { padding: clamp(48px, 4.6vw, 68px) 0 clamp(206px, 18vw, 268px); width: 51%; max-width: 560px }
 .availability { width: fit-content; gap: 11px; font: .88rem/1.6 var(--mono); color: #cfdbdd; letter-spacing: -.015em }
 .availability::before { content: ''; border-radius: 50%; width: 8px; height: 8px; background: #78e7af; box-shadow: 0 0 0 4px #67e6a918, 0 0 14px #4de19669; margin-left: 4px }
 h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.07; letter-spacing: -.036em; word-spacing: .045em }
-.intro h1 { margin: 18px 0 }
-.intro p { font-size: clamp(1.14rem, 1.6vw, 1.37rem); line-height: 1.55; max-width: 22.5em; letter-spacing: -.005em; color: #c9ccdc; text-wrap: balance }
+.intro h1 { margin: 16px 0 18px; letter-spacing: -.045em; text-wrap: balance }
+.intro p { font-size: clamp(1.14rem, 1.6vw, 1.37rem); line-height: 1.5; max-width: 22.5em; letter-spacing: -.005em; color: #c9ccdc; text-wrap: balance }
 .intro strong { color: var(--peach); letter-spacing: inherit; font-weight: 600 }
-.actions { gap: 18px; margin-top: 32px; flex-wrap: wrap }
+.actions { gap: 16px; margin-top: 28px; flex-wrap: wrap }
 .btn { display: inline-flex; min-height: 48px; padding: 10px 22px; font-size: 1rem }
 .btn-primary { border-color: var(--peach); background: var(--peach); color: #201827 }
 .btn-primary:hover { background: #ffc19c; color: #161421 }
@@ -203,9 +203,9 @@ h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.0
 .compact h1 { font-size: clamp(3rem, 5vw, 4.5rem) }
 
 /* Work and essays */
-.block, .subpage .section { padding: 54px 0 58px }
+.block, .subpage .section { padding: clamp(44px, 5vw, 64px) 0 }
 .block + .block, .subpage .section + .section, footer { border-top: 1px solid var(--border) }
-.section-head { justify-content: space-between; gap: 16px; margin-bottom: 26px }
+.section-head { justify-content: space-between; gap: 16px; margin-bottom: 22px }
 .section-head a, .show-all, .rss { display: inline-flex; align-items: center; gap: 10px; color: var(--peach); font-size: .925rem; font-weight: 500; padding-block: 8px }
 .section-head a:hover, .show-all:hover, .rss:hover { color: #ffe0c8 }
 .show-all::after { content: ''; width: 7px; height: 7px; border-right: 1.6px solid; border-bottom: 1.6px solid; transform: translateY(-2px) rotate(45deg); margin-right: 3px }
@@ -214,11 +214,11 @@ h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.0
 .impact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 .impact-grid article { --accent: var(--peach); border: 1px solid var(--border); border-radius: 14px; background: var(--panel); padding: 24px }
 .impact-grid h3 { display: flex; gap: 12px; align-items: center; font-size: clamp(1rem, 1.8vw, 1.2rem); margin-bottom: 14px }
-.impact-grid article { background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%), var(--panel) }
+.impact-grid article { background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 6%, transparent), transparent 65%), var(--panel) }
 .impact-grid article:nth-child(2) { --accent: #8edbd4 }
 .impact-grid article:nth-child(3) { --accent: #c4adff }
-.impact-grid .metric { margin: 22px 0 14px; font: .84rem/1.5 var(--mono); color: var(--white) }
-.metric strong { display: block; font: 700 clamp(2.1rem, 3.5vw, 2.85rem)/1.15 system-ui, sans-serif; letter-spacing: -.045em; color: var(--accent); margin-bottom: 4px }
+.impact-grid .metric { margin: 18px 0 12px; font: .84rem/1.5 var(--mono); color: var(--white) }
+.metric strong { display: block; font-size: clamp(2.1rem, 3.5vw, 2.85rem); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; line-height: 1.12; font-weight: 700; letter-spacing: -.045em; color: var(--accent); margin-bottom: 4px }
 
 .view-work { background: var(--night) }
 @media (max-width: 1050px) {
@@ -234,7 +234,7 @@ h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.0
     #portal-view .actions { gap: 4px }
     #portal-view .actions .btn { padding-inline: 6px; font-size: .85rem }
 }
-#side-projects { padding-top: 46px }
+#side-projects { padding-top: clamp(36px, 4vw, 52px) }
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 #more-projects { margin-top: 20px }
 #more-projects a { display: flex; gap: 14px; align-items: center; border-bottom: 1px solid var(--border); padding: 15px 0; color: var(--white) }
@@ -242,17 +242,20 @@ h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.0
 #more-projects span { color: var(--muted); font-size: .9rem }
 #more-projects .icon { margin-left: auto }
 .project, .hire-plan, .anime-item, .card-wrap { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 26px }
-.project { position: relative; display: flex; flex-direction: column; align-items: flex-start; transition: transform .2s, border-color .2s, background .2s }
-.project:hover, .project:focus-visible { background: #1b2031; border-color: #716077; transform: translateY(-4px); color: inherit }
+.project { position: relative; display: flex; flex-direction: column; align-items: flex-start; transition: transform .18s ease-out, border-color .18s, background-color .18s }
+.project:hover, .project:focus-visible { background: #191d2c; border-color: #554959; transform: translateY(-2px); color: inherit }
 .project img { margin: -2px 0 18px -2px }
 .project .icon { position: absolute; right: 23px; top: 25px; font-size: 19px; color: var(--muted) }
 .project:hover .icon, .project:focus-visible .icon { color: var(--peach) }
-.project h3 { font-size: 1.42rem }
-.project p { margin: 10px 0 25px; font-size: .99rem; line-height: 1.55 }
+.project h3 { font-size: 1.38rem; letter-spacing: -.025em }
+.project p, .impact-grid article > p:last-child { text-wrap: pretty; line-height: 1.55 }
+.project p { margin: 8px 0 22px; font-size: 1rem }
 .project span, .post-date, .post-meta, .tag, .verse-ref, .note, .foot-row { color: var(--muted); font: .825rem/1.6 var(--mono) }
 .project span { margin-top: auto }
 .post-list, .card-stats, .card-writing { list-style: none }
-.post-list a { display: grid; grid-template-columns: 140px 1fr auto; align-items: center; border-block-start: 1px solid var(--border); gap: 18px; padding-block: 19px; color: var(--white); font-size: 1.12rem; font-weight: 500 }
+.post-list a { display: grid; grid-template-columns: 8rem 1fr auto; align-items: center; border-block-start: 1px solid var(--border); gap: 18px; padding-block: 21px; color: var(--white); font-size: 1.12rem; font-weight: 500 }
+.post-title { line-height: 1.4; letter-spacing: -.012em; text-wrap: pretty }
+.post-date, .post-list .post-meta { font-variant-numeric: tabular-nums; color: #a9afc5 }
 .post-list a:is(:hover,:focus-visible) { color: var(--peach) }
 .post-list .latest-post {
     grid-template-columns: 1fr 41%;
@@ -421,7 +424,7 @@ a.ticket-main:hover, a.ticket-stub:hover, button.ticket-stub:hover { background:
     .intro { width: 54% }
     .nav-row .main-nav, .resume { font-size: min(.955rem, 1.9vw) }
     .main-nav { gap: 16px }
-    .hero::after { background: linear-gradient(90deg, #0e1121fc 10%, #101429e3 44%, transparent 65%) }
+    .hero::after { background: linear-gradient(90deg, #0e1121fc 10%, #101429f5 44%, transparent 61%) }
 }
 @media (max-width: 780px) {
     .nav-row { min-height: 67px; gap: 14px; flex-wrap: wrap }
@@ -452,25 +455,30 @@ a.ticket-main:hover, a.ticket-stub:hover, button.ticket-stub:hover { background:
     .project { padding: 22px }
     .project p { margin-bottom: 16px }
     .project img { margin-bottom: 12px }
-    .post-list a { grid-template-columns: 1fr auto; gap: 4px 10px }
-    .post-title { grid-area: 1 / 1 / 2 / 3 }
+    .post-list a { grid-template-columns: 1fr auto; gap: 7px 10px; padding-block: 17px }
+    .post-title { grid-area: 1 / 1 / 2 / 3; font-size: 1.05rem }
     .post-list .latest-post { grid-template-columns: 1fr; gap: 18px; padding-block: 20px 26px }
     .latest-post img { grid-row: 1; max-width: 500px; justify-self: center }
     .card-intro { flex-direction: column-reverse; align-items: start }
     .hero { --scene-height: clamp(320px, 94vw, 420px); --controls-height: 52px }
     .dance-scene, .hero::after { height: var(--scene-height) }
     .hero::after { background: linear-gradient(#101325, transparent 18%); mask-image: none }
-    .intro, .compact .intro { width: 100%; padding: 42px 0 var(--scene-height) }
+    .intro, .compact .intro { width: 100%; padding: 34px 0 calc(var(--scene-height) + 16px) }
     .intro h1 { font-size: clamp(2.8rem, 12.6vw, 4.3rem); margin: 14px 0 }
-    .intro p { font-size: 1.1rem; max-width: none; text-wrap: pretty }
+    .intro p { font-size: 1.065rem; max-width: 39ch; text-wrap: balance }
     .actions { margin-top: 23px; gap: 13px }
-    .scene-controls { bottom: 4px; right: 7px; padding: 2px }
+    .scene-controls { bottom: 6px; right: min(var(--gutter), max(7px, (100vw - 300px) / 2)); padding: 2px }
     .scene-controls button { width: 34px; height: 34px; font-size: 17px }
     .scene-controls .invite { padding-inline: 3px 7px }
 }
 @media (max-width: 680px) {
     :root { --gutter: 6vw }
-    .block, .subpage .section { padding-block: 36px }
+    .block, .subpage .section { padding-block: 40px }
+    .impact-grid, .project-grid { gap: 16px }
+    .impact-grid article { padding: 20px }
+    .impact-grid .metric { margin: 14px 0 10px }
+    .impact-grid h3 img { width: 28px; height: 28px }
+    .post-date, .post-list .post-meta { font-size: .78rem }
     .section-head { margin-bottom: 20px; gap: 9px; flex-wrap: wrap }
     h2 { gap: 9px; font-size: 1.31rem }
     h2 img { width: 24px; height: 24px }
@@ -548,7 +556,7 @@ dialog::backdrop { background: #060813d9; backdrop-filter: blur(6px) }
 .studio-foot a { margin-right: auto; color: var(--peach) }
 .studio-foot .btn { min-height: 40px; padding: 8px 16px; font-size: inherit }
 @media (max-width: 780px) {
-    .inspect { left: 7px; bottom: 5px; gap: 6px; padding: 8px 10px; font-size: .76rem }
+    .inspect { left: min(var(--gutter), max(7px, (100vw - 300px) / 2)); bottom: 6px; gap: 6px; padding: 8px 10px; font-size: .76rem }
     .inspect .long-label { display: none }
     .studio-head { padding: 6px 12px }
     .studio-head h2 { font-size: 1.08rem }
@@ -679,11 +687,11 @@ dialog::backdrop { background: #060813d9; backdrop-filter: blur(6px) }
 #finder a { padding: 11px 12px; border-radius: 8px; line-height: 1.4 }
 #finder a:is(:focus,:hover) { background: #29283b; color: var(--peach); outline-offset: -2px }
 #finder [role=status] { padding: 14px 20px; border-top: 1px solid var(--border) }
-.project:has(.cover) { --pad: 26px; padding: var(--pad); overflow: hidden }
+.project:has(.cover) { --pad: 24px; padding: var(--pad); overflow: hidden }
 .project .cover { width: calc(100% + 2 * var(--pad)); height: auto; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px; border-bottom: 1px solid var(--border) }
 .project:has(.cover) .icon { top: 14px; right: 14px; padding: 6px; width: 30px; height: 30px; background: #101222b0; border-radius: 8px; color: white }
 @media (max-width: 960px) {
-    .project:has(.cover) { --pad: 18px }
+    .project:has(.cover) { --pad: 20px }
 }
 
 /* Last stop */

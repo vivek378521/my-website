@@ -64,3 +64,16 @@
 @media (max-width: 370px) {
     #gallery h1 { font-size: 11vw }
 }
+
+html:has(.theatre[open]) { overflow: hidden }
+dialog.theatre[open] {
+    position: fixed; inset: 0; margin: 0; border: none; padding: 0;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    display: grid; place-items: center; background: #070815;
+}
+.theatre .scene { width: min(100vw, 206.89dvh) }
+.theatre .scene canvas { aspect-ratio: 480/232; border-radius: 0; mask-image: none }
+.theatre > button {
+    position: absolute; right: 12px; top: max(12px, env(safe-area-inset-top));
+    border-radius: 50%; width: 44px; height: 44px; background: #0d101bbd; color: white; font-size: 26px;
+}
