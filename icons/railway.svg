@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 100" shape-rendering="crispEdges">
+ <defs>
+  <linearGradient id="night" x2="0" y2="1">
+   <stop stop-color="#0d101b"/><stop offset=".46" stop-color="#37315d"/><stop offset=".85" stop-color="#e47e7b"/>
+  </linearGradient>
+  <pattern id="lights" width="12" height="10" patternUnits="userSpaceOnUse"><path fill="#ffbf95" d="M2 2h3v4H2zM8 2h2v4H8z"/></pattern>
+  <g id="tower"><path fill="#362f53" d="M0 0h29v56H0zM5-4h14v4H5zM7-14h1v10H7z"/><path fill="url(#lights)" d="M2 4h24v9H2zm0 17h17v15H2z"/></g>
+  <path id="star" fill="#ffe6c0" d="M0 0h1v5H0zM-2 2h5v1h-5z"/>
+ </defs>
+ <path fill="url(#night)" d="M0 0h480v100H0z"/>
+ <use href="#star" x="26" y="34"/><use href="#star" x="158" y="23"/><use href="#star" x="303" y="32"/><use href="#star" x="432" y="18"/>
+ <path stroke="#e5c3ec" stroke-dasharray="1 36 1 65 1 52" d="M7 29h460M62 16h392M3 44h470"/>
+ <path fill="#fbaca4" opacity=".45" d="M289 39h56v2h-56zm26 5h78v2h-78zm-153 7h57v3h-57zm-87-8h50v1H75z"/>
+ <path fill="#645078" d="M0 64h27V50h36v7h13V40h18v19h48v-8h32v15h69V47h37v10h12V44h12v17h44v-9h54v-8h21v14h57v34H0z"/>
+ <use href="#tower" x="15" y="55"/><use href="#tower" x="46" y="41"/><use href="#tower" x="102" y="62"/><use href="#tower" x="184" y="53"/><use href="#tower" x="217" y="36"/><use href="#tower" x="273" y="63"/><use href="#tower" x="387" y="43"/><use href="#tower" x="422" y="57"/>
+ <path fill="#1c1b34" d="M0 73h85V58h22v12h26v-7h18v13h116V59h10v15h46V64h45v-6h25v12h71V53h10v20h6v27H0z"/>
+ <path stroke="#131326" d="M0 49h480M0 53h480M118 45v44m2-44v44m230-44v44m2-44v44"/>
+ <path fill="#0d101b" d="M0 87h480v13H0z"/><path stroke="#afa0c9" d="M0 87h480"/>
+</svg>

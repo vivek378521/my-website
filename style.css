@@ -212,9 +212,28 @@ h1 { font-size: clamp(3rem, 6.55vw, 5.65rem); font-weight: 700; line-height: 1.0
 .show-all[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg) }
 .impact-grid, .project-grid { display: grid; gap: 20px }
 .impact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.impact-grid article { border: 1px solid var(--border); border-radius: 14px; background: var(--panel); padding: 24px }
-.impact-grid h3 { display: flex; gap: 12px; align-items: center; font-size: 1.2rem; margin-bottom: 14px }
-.impact-grid strong { letter-spacing: inherit; font-weight: 600; line-height: inherit }
+.impact-grid article { --accent: var(--peach); border: 1px solid var(--border); border-radius: 14px; background: var(--panel); padding: 24px }
+.impact-grid h3 { display: flex; gap: 12px; align-items: center; font-size: clamp(1rem, 1.8vw, 1.2rem); margin-bottom: 14px }
+.impact-grid article { background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%), var(--panel) }
+.impact-grid article:nth-child(2) { --accent: #8edbd4 }
+.impact-grid article:nth-child(3) { --accent: #c4adff }
+.impact-grid .metric { margin: 22px 0 14px; font: .84rem/1.5 var(--mono); color: var(--white) }
+.metric strong { display: block; font: 700 clamp(2.1rem, 3.5vw, 2.85rem)/1.15 system-ui, sans-serif; letter-spacing: -.045em; color: var(--accent); margin-bottom: 4px }
+
+.view-work { background: var(--night) }
+@media (max-width: 1050px) {
+    #portal-view .actions { gap: 9px }
+    #portal-view .actions .btn { padding-inline: 12px; gap: 6px; font-size: .9rem }
+    .view-work + .social { margin-left: 0 }
+}
+@media (max-width: 410px) {
+    .actions .btn .icon { display: none }
+    #portal-view .actions .btn { padding-inline: 9px }
+}
+@media (max-width: 355px) {
+    #portal-view .actions { gap: 4px }
+    #portal-view .actions .btn { padding-inline: 6px; font-size: .85rem }
+}
 #side-projects { padding-top: 46px }
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 #more-projects { margin-top: 20px }
@@ -628,4 +647,53 @@ dialog::backdrop { background: #060813d9; backdrop-filter: blur(6px) }
 @media (max-width: 370px) {
     .section-head .share-profile + a { margin-left: 0 }
     .section-head .share-profile .icon { display: none }
+}
+
+/* Homepage navigation and search */
+.find-button { display: grid; place-items: center; width: 40px; height: 40px; color: var(--text); font-size: 20px }
+.find-button:hover { color: var(--peach) }
+@media (min-width: 781px) {
+    .nav-row:has(.find-button) { gap: clamp(10px, 1.7vw, 26px) }
+    .nav-row:has(.find-button) .main-nav::after {
+        content: ''; position: absolute; width: 22px; height: 22px; bottom: -9px;
+        left: calc(50% / 6.4 - 11px); background: url(icons/train.svg) center / contain;
+        pointer-events: none; transition: transform .4s ease-out;
+    }
+    .main-nav:has(a:nth-child(2)[aria-current]) { --stop: 1 }
+    .main-nav:has(a:nth-child(3)[aria-current]) { --stop: 2 }
+    .main-nav:has(a:nth-child(4)[aria-current]) { --stop: 3 }
+    .nav-row:has(.find-button) .main-nav { container-type: inline-size }
+    .nav-row:has(.find-button) .main-nav::after { transform: translateX(calc(var(--stop, 0) * 100cqw / 6.4)) }
+}
+@media (max-width: 410px) {
+    .nav-row:has(.find-button) { gap: 5px }
+    .find-button { width: 34px }
+}
+#finder { width: min(560px, 94vw); margin: 12dvh auto auto; background: var(--panel); color: var(--white); border: 1px solid #45435e; border-radius: 16px; box-shadow: 0 24px 80px #0009 }
+#finder header, #finder a { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+#finder header { padding: 16px 20px; border-bottom: 1px solid var(--border) }
+#finder input { background: transparent; color: inherit; border: none; font: inherit; min-width: 0; flex: 1; font-size: 1.05rem }
+#finder button, #finder small, #finder [role=status] { font: .8rem var(--mono); color: var(--text) }
+#finder button { padding: 7px; border: 1px solid var(--border); border-radius: 6px }
+#finder ul { max-height: 48dvh; overflow: auto; padding: 8px; list-style: none }
+#finder a { padding: 11px 12px; border-radius: 8px; line-height: 1.4 }
+#finder a:is(:focus,:hover) { background: #29283b; color: var(--peach); outline-offset: -2px }
+#finder [role=status] { padding: 14px 20px; border-top: 1px solid var(--border) }
+.project:has(.cover) { --pad: 26px; padding: var(--pad); overflow: hidden }
+.project .cover { width: calc(100% + 2 * var(--pad)); height: auto; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px; border-bottom: 1px solid var(--border) }
+.project:has(.cover) .icon { top: 14px; right: 14px; padding: 6px; width: 30px; height: 30px; background: #101222b0; border-radius: 8px; color: white }
+@media (max-width: 960px) {
+    .project:has(.cover) { --pad: 18px }
+}
+
+/* Last stop */
+#contact:has(.railway) { padding-bottom: 0 }
+.railway { position: relative; overflow: hidden; height: 180px; margin-top: 20px; background: radial-gradient(circle at 40% 34%, #ffe3b1 0 24px, transparent 25px), url(icons/railway.svg) center bottom / auto 100% repeat-x }
+.railway::before { content: ''; position: absolute; bottom: 13%; width: 394px; height: 36px; left: 12%; background: url(icons/express.svg) center / contain no-repeat }
+.railway a { position: absolute; top: 6px; right: max(var(--gutter), (100% - var(--width)) / 2); padding: 10px 14px; color: var(--white); font: .86rem var(--mono); border-radius: 8px; background: var(--panel); border: 1px solid #504462 }
+.railway a:hover { color: var(--peach) }
+@media (prefers-reduced-motion: no-preference) {
+    .railway::before { animation: commute 22s linear infinite; animation-delay: -9s }
+    .railway:hover::before, .railway:focus-within::before { animation-play-state: paused }
+    @keyframes commute { from { transform: translateX(calc(-12vw - 394px)) } to { transform: translateX(88vw) } }
 }

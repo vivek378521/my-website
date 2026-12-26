@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 20" shape-rendering="crispEdges">
+ <defs>
+  <g id="car">
+   <path fill="#16152b" d="M0 6h73v10H0zM8 16h10v4H8zm45 0h10v4H53z"/>
+   <path fill="#ffdfb2" d="M1 3h2V1h65v2h2v14H1z"/>
+   <path fill="#c94457" d="M1 12h69v4H1z"/>
+   <path stroke="#352943" stroke-width="7" stroke-dasharray="8 2" d="M2 7.5h67"/>
+   <path stroke="#ffa769" stroke-width="4" stroke-dasharray="6 4" d="M3 7h66"/>
+   <path fill="#80404f" d="M12 4h8v13h-8zm40 0h8v13h-8z"/><path fill="#ffdc92" d="M13 5h6v6h-6zm40 0h6v6h-6z"/>
+  </g>
+ </defs>
+ <use href="#car"/><use href="#car" x="73"/><use href="#car" x="146"/>
+ <path fill="#fffcb3" d="M214 12h4v3h-4z"/>
+</svg>
