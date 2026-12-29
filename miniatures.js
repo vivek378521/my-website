@@ -2,8 +2,8 @@
 (() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const flows = {
-        'codex-stats': ['codex-stats', ['Logs','Totals','Dashboard'],
-            ['Read usage records from coding agents on this machine.', 'Group tokens by agent and estimate the cost.', 'Compare activity or export a summary.']],
+        'agenting-desk': ['Agenting Desk', ['Plan','Run','Review'],
+            ['Add a task to the board and choose a project.', 'Launch an agent and follow its progress.', 'Review the changes and check token usage and cost.']],
         'humans-of-tpot': ['Humans of TPOT',['Sign in','Story','Readers'],
             ['Sign in to contribute a story.', 'Save the story to the community collection.', 'Readers browse the published stories.']],
         'huff-puff': ['Huff-Puff',['Input','Tree','Bits'],
@@ -153,7 +153,7 @@
                     panel(x-14,19,28,25);
                     if(i===step) box(x-14,46,28,2,peach);
                 }
-                if(name==='codex-stats') {
+                if(name==='agenting-desk') {
                     page(24,24,cream);
                     for(let i=0;i<3;i++) {
                         box(70,25+6*i,8+i*5,3,[peach,mint,violet][i]);
